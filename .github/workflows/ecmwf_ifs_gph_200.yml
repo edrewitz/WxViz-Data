@@ -45,7 +45,7 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
 
-      - name: Push ONLY ECMWF IFS 200mb graphics to WxViz (Preserves Past 24h Runs, Zero Packfile Bloat)
+      - name: Push ONLY ECMWF IFS 200mb graphics to WxViz (24h Window, Global PNG Compression)
         env:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
@@ -66,11 +66,9 @@ jobs:
             exit 0
           fi
 
-          # Compress newly generated PNGs by ~60-70% with zero noticeable quality loss
           sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
-          find "$TARGET_FOLDER" -type f -name "*.png" -exec pngquant --force --ext .png --quality=75-95 {} +
 
-          # Back up ONLY the compressed target PNG graphics outside the working tree
+          # Back up ONLY the newly generated graphics outside the working tree
           TMP_OUT=$(mktemp -d)
           cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
 
@@ -87,7 +85,7 @@ jobs:
               git checkout -B main FETCH_HEAD
             fi
 
-            # 2. Copy ONLY working files (no old .git packfile bloat!) into /tmp/wxviz_clean
+            # 2. Copy ONLY working files (zero old .git packfiles) into /tmp/wxviz_clean
             rsync -a --exclude='.git' /tmp/wxviz_fetch/ /tmp/wxviz_clean/
             rm -rf /tmp/wxviz_fetch
 
@@ -96,35 +94,42 @@ jobs:
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
-            # Strip any stray GRIB/NetCDF/IDX files
-            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+            # Strip any stray GRIB/NetCDF/IDX files anywhere in the repo
+            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Keep only the 2 most recent date folders per region (today + yesterday)
+            # Keep ONLY the 4 most recent model run folders (MM DD YYYY/HH = exact 24h for 6-hourly models) across ALL Graphics/
             python3 -c '
           import os, shutil
           from datetime import datetime
 
-          base = os.environ["TARGET_FOLDER"]
-          if os.path.isdir(base):
-              for region in os.listdir(base):
-                  region_path = os.path.join(base, region)
-                  if not os.path.isdir(region_path):
+          for root, dirs, files in os.walk("Graphics", topdown=True):
+              runs = []
+              for d in list(dirs):
+                  full_date = os.path.join(root, d)
+                  try:
+                      dt_day = datetime.strptime(d, "%m %d %Y")
+                      for hr in os.listdir(full_date):
+                          full_hr = os.path.join(full_date, hr)
+                          if os.path.isdir(full_hr) and hr.isdigit():
+                              dt_run = dt_day.replace(hour=int(hr))
+                              runs.append((dt_run, full_hr))
+                  except ValueError:
                       continue
-                  dated_dirs = []
-                  for d in os.listdir(region_path):
-                      full = os.path.join(region_path, d)
-                      if os.path.isdir(full):
-                          try:
-                              dt = datetime.strptime(d, "%m %d %Y")
-                              dated_dirs.append((dt, full))
-                          except ValueError:
-                              pass
-                  dated_dirs.sort(key=lambda x: x[0], reverse=True)
-                  for _, old_dir in dated_dirs[2:]:
-                      shutil.rmtree(old_dir, ignore_errors=True)
+              if runs:
+                  runs.sort(key=lambda x: x[0], reverse=True)
+                  for _, old_run in runs[4:]:
+                      shutil.rmtree(old_run, ignore_errors=True)
+                  for d in list(dirs):
+                      full_date = os.path.join(root, d)
+                      if os.path.isdir(full_date) and not os.listdir(full_date):
+                          os.rmdir(full_date)
+                  dirs[:] = []
           '
 
-            # 4. Initialize a completely fresh single-commit .git (zero old packfiles)
+            # Compress ALL uncompressed PNGs across Graphics/ (skips already-compressed files automatically)
+            find Graphics -type f -name "*.png" -exec pngquant --skip-if-larger --force --ext .png --quality=65-85 {} + || true
+
+            # 4. Initialize a completely fresh single-commit .git
             git init -b main
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@github.com"
