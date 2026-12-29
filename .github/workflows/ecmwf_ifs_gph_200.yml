@@ -6,7 +6,7 @@ on:
 
 # Crucial: Queues this workflow with your others so force-pushes never overwrite each other
 concurrency:
-  group: repo-push-queue
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
