@@ -1,7 +1,6 @@
 # WxViz-Data
-## Data Pipelines for the WxViz viewer. 
 
-#### Status
+## Status
 
 ***ECMWF IFS***
 
