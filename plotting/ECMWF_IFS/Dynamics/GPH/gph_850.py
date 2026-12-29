@@ -534,7 +534,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(115, 175, 5))
     
@@ -786,7 +786,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.9, 
+                 shrink=0.85, 
                  pad=0.01,
                  ticks=np.arange(115, 175, 5))
     
@@ -912,7 +912,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.55, 
                  pad=0.01,
                  ticks=np.arange(115, 175, 5))
     
@@ -1001,14 +1001,6 @@ for i in range(0, len(ds['step']), 1):
         zorder=10
     )
     
-    ax.add_feature(
-        cfeature.STATES.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
-    
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
                    color='lightcyan', 
@@ -1046,7 +1038,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.45, 
+                 shrink=0.6, 
                  pad=0.01,
                  ticks=np.arange(115, 175, 5))
     
@@ -1094,7 +1086,7 @@ for i in range(0, len(ds['step']), 1):
         filename = f"ecmwf_ifs_gph_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
-    fig.savefig(f"{target_folder_na}/{filename}", bbox_inches='tight')
+    fig.savefig(f"{target_folder_as}/{filename}", bbox_inches='tight')
     
     fig.clf()
     plt.close('all')
