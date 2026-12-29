@@ -1,5 +1,5 @@
-# WxViz
-## An Open-Source Weather Model Data Viewer powered by WxData pipelines
+# WxViz-Data
+## Data Pipelines for the WxViz viewer. 
 
 #### Model Data Pipeline Status
 
