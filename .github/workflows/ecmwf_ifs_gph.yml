@@ -36,7 +36,7 @@ jobs:
       - name: Configure Git identity
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
 
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
@@ -78,7 +78,7 @@ jobs:
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.email "41898282+github-actions[bot]@github.com"
 
             # Replace ONLY this specific level's folder in WxViz
             rm -rf "$TARGET_FOLDER"
@@ -142,7 +142,7 @@ jobs:
       - name: Configure Git identity
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
 
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
@@ -182,7 +182,7 @@ jobs:
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.email "41898282+github-actions[bot]@github.com"
 
             rm -rf "$TARGET_FOLDER"
             mkdir -p "$TARGET_FOLDER"
@@ -242,7 +242,7 @@ jobs:
       - name: Configure Git identity
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
 
       - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
         shell: bash -l {0}
@@ -282,7 +282,7 @@ jobs:
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.email "41898282+github-actions[bot]@github.com"
 
             rm -rf "$TARGET_FOLDER"
             mkdir -p "$TARGET_FOLDER"
