@@ -89,11 +89,17 @@ jobs:
             # Final safeguard: strip any stray GRIB/NetCDF/IDX files before staging
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Create a brand-new single-commit history
-            git checkout --orphan clean_main
-            git add -A
-            git commit -m "Automated Weather Maps Update"
-            git branch -M clean_main main
+            # Create a brand-new single-commit history (works even if WxViz is empty)
+            if git rev-parse --verify HEAD >/dev/null 2>&1; then
+              git checkout --orphan clean_main
+              git add -A
+              git commit -m "Automated Weather Maps Update"
+              git branch -M clean_main main
+            else
+              git checkout -B main
+              git add -A
+              git commit -m "Automated Weather Maps Update"
+            fi
 
             # Purge unreferenced objects locally and check repo size
             git reflog expire --expire=now --all
@@ -192,10 +198,16 @@ jobs:
 
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            git checkout --orphan clean_main
-            git add -A
-            git commit -m "Automated Weather Maps Update"
-            git branch -M clean_main main
+            if git rev-parse --verify HEAD >/dev/null 2>&1; then
+              git checkout --orphan clean_main
+              git add -A
+              git commit -m "Automated Weather Maps Update"
+              git branch -M clean_main main
+            else
+              git checkout -B main
+              git add -A
+              git commit -m "Automated Weather Maps Update"
+            fi
 
             git reflog expire --expire=now --all
             git gc --prune=now
@@ -293,10 +305,16 @@ jobs:
 
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            git checkout --orphan clean_main
-            git add -A
-            git commit -m "Automated Weather Maps Update"
-            git branch -M clean_main main
+            if git rev-parse --verify HEAD >/dev/null 2>&1; then
+              git checkout --orphan clean_main
+              git add -A
+              git commit -m "Automated Weather Maps Update"
+              git branch -M clean_main main
+            else
+              git checkout -B main
+              git add -A
+              git commit -m "Automated Weather Maps Update"
+            fi
 
             git reflog expire --expire=now --all
             git gc --prune=now
