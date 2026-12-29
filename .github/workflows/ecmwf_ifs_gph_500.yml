@@ -1,0 +1,136 @@
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - Geopotential Height
+name: ECMWF IFS - Geopotential Height [500 MB]
+
+on:
+  workflow_dispatch:
+
+# Crucial: Queues this workflow with your others so force-pushes never overwrite each other
+concurrency:
+  group: repo-push-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ecmwf_ifs_gph_500:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WxViz-Data repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: false
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
+
+      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          set -e
+          sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
+          source scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
+
+      - name: Push ONLY ECMWF IFS 500mb graphics to WxViz (No GRIBs, Zero History Bloat)
+        env:
+          GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500"
+          GH_HOST="github.com"
+          REPO_PATH="edrewitz/WxViz.git"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          find "$TARGET_FOLDER" -type d -empty -delete
+
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
+            exit 0
+          fi
+
+          # Back up ONLY the target PNG graphics outside the working tree
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+
+          for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+            rm -rf /tmp/wxviz_target
+            mkdir -p /tmp/wxviz_target
+            cd /tmp/wxviz_target
+
+            git init -b main
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@github.com"
+            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
+
+            # Pull latest shallow snapshot of WxViz
+            if git fetch --depth=1 origin main 2>/dev/null; then
+              git checkout -B main FETCH_HEAD
+            fi
+
+            # Replace ONLY this specific level's folder inside Graphics/
+            rm -rf "$TARGET_FOLDER"
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            # Final safeguard: strip any stray GRIB/NetCDF/IDX files
+            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+
+            # Stage ONLY the Graphics folder (never touches website/ or .github/)
+            git add -A "$TARGET_FOLDER"
+
+            if git diff --cached --quiet; then
+              echo "No new changes in $TARGET_FOLDER, skipping push."
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
+              exit 0
+            fi
+
+            # Amend existing commit if present (keeps .github/workflows tree identical & prevents history bloat)
+            if git rev-parse --verify HEAD >/dev/null 2>&1; then
+              git commit --amend -m "Automated Weather Maps Update"
+            else
+              git commit -m "Automated Weather Maps Update"
+            fi
+
+            # Purge unreferenced objects locally and check repo size
+            git reflog expire --expire=now --all
+            git gc --prune=now
+
+            GIT_SIZE_KB=$(du -sk .git | cut -f1)
+            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
+              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
+              exit 1
+            fi
+
+            if git push --force -u origin main; then
+              echo "Successfully pushed ONLY graphics to edrewitz/WxViz!"
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          rm -rf "$TMP_OUT" /tmp/wxviz_target
+          echo "Failed to push after 5 attempts"
+          exit 1
+
