@@ -45,7 +45,7 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
 
-      - name: Push ECMWF IFS 500mb graphics to WxViz (No GRIBs, Zero History Bloat)
+      - name: Push ONLY ECMWF IFS 500mb graphics to WxViz (No GRIBs, Zero History Bloat)
         env:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
@@ -81,27 +81,32 @@ jobs:
             git config user.email "41898282+github-actions[bot]@github.com"
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
 
-            # Pull existing files from WxViz if main already exists; skip cleanly if repo is empty
+            # Pull latest shallow snapshot of WxViz
             if git fetch --depth=1 origin main 2>/dev/null; then
               git checkout -B main FETCH_HEAD
             fi
 
-            # Replace ONLY this specific level's folder in WxViz
+            # Replace ONLY this specific level's folder inside Graphics/
             rm -rf "$TARGET_FOLDER"
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
-            # Final safeguard: strip any stray GRIB/NetCDF/IDX files before staging
-            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+            # Final safeguard: strip any stray GRIB/NetCDF/IDX files
+            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Create a brand-new single-commit history
+            # Stage ONLY the Graphics folder (never touches website/ or .github/)
+            git add -A "$TARGET_FOLDER"
+
+            if git diff --cached --quiet; then
+              echo "No new changes in $TARGET_FOLDER, skipping push."
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
+              exit 0
+            fi
+
+            # Amend existing commit if present (keeps .github/workflows tree identical & prevents history bloat)
             if git rev-parse --verify HEAD >/dev/null 2>&1; then
-              git checkout --orphan clean_main
-              git add -A
-              git commit -m "Automated Weather Maps Update"
-              git branch -M clean_main main
+              git commit --amend -m "Automated Weather Maps Update"
             else
-              git add -A
               git commit -m "Automated Weather Maps Update"
             fi
 
@@ -117,7 +122,7 @@ jobs:
             fi
 
             if git push --force -u origin main; then
-              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
+              echo "Successfully pushed ONLY graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
@@ -162,7 +167,7 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_850.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_850.sh
 
-      - name: Push ECMWF IFS 850mb graphics to WxViz (No GRIBs, Zero History Bloat)
+      - name: Push ONLY ECMWF IFS 850mb graphics to WxViz (No GRIBs, Zero History Bloat)
         env:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
@@ -205,15 +210,19 @@ jobs:
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
-            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+
+            git add -A "$TARGET_FOLDER"
+
+            if git diff --cached --quiet; then
+              echo "No new changes in $TARGET_FOLDER, skipping push."
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
+              exit 0
+            fi
 
             if git rev-parse --verify HEAD >/dev/null 2>&1; then
-              git checkout --orphan clean_main
-              git add -A
-              git commit -m "Automated Weather Maps Update"
-              git branch -M clean_main main
+              git commit --amend -m "Automated Weather Maps Update"
             else
-              git add -A
               git commit -m "Automated Weather Maps Update"
             fi
 
@@ -228,7 +237,7 @@ jobs:
             fi
 
             if git push --force -u origin main; then
-              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
+              echo "Successfully pushed ONLY graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
@@ -273,7 +282,7 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
 
-      - name: Push ECMWF IFS 200mb graphics to WxViz (No GRIBs, Zero History Bloat)
+      - name: Push ONLY ECMWF IFS 200mb graphics to WxViz (No GRIBs, Zero History Bloat)
         env:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
@@ -316,15 +325,19 @@ jobs:
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
-            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+
+            git add -A "$TARGET_FOLDER"
+
+            if git diff --cached --quiet; then
+              echo "No new changes in $TARGET_FOLDER, skipping push."
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
+              exit 0
+            fi
 
             if git rev-parse --verify HEAD >/dev/null 2>&1; then
-              git checkout --orphan clean_main
-              git add -A
-              git commit -m "Automated Weather Maps Update"
-              git branch -M clean_main main
+              git commit --amend -m "Automated Weather Maps Update"
             else
-              git add -A
               git commit -m "Automated Weather Maps Update"
             fi
 
@@ -339,7 +352,7 @@ jobs:
             fi
 
             if git push --force -u origin main; then
-              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
+              echo "Successfully pushed ONLY graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
