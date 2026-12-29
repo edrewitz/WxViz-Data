@@ -1041,7 +1041,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.6, 
+                 shrink=0.65, 
                  pad=0.01,
                  ticks=np.arange(480, 605, 5))
     
