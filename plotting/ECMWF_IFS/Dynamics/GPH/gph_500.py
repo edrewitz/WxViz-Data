@@ -1247,15 +1247,15 @@ print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Asia Saved To: f:{t
 
 cutoff = runtime - timedelta(hours=24)
 
-base_paths = [Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Global/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/North America/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/CONUS/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Europe/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/South America/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Africa/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Middle East/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Asia/"),
-              Path(f"Graphics/ECMWF IFS/Dynamics/Geopotential Height/500/Australia New Zealand/")]
+base_paths = [Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Global/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/North America/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/CONUS/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Europe/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/South America/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Africa/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Middle East/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Asia/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Australia New Zealand/")]
 
 for base_path in base_paths:
     for date_dir in base_path.iterdir():
