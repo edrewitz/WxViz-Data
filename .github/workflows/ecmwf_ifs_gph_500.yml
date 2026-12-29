@@ -4,7 +4,7 @@ name: ECMWF IFS - Geopotential Height [500 MB]
 on:
   workflow_dispatch:
 
-# Crucial: Queues this workflow with your others so force-pushes never overwrite each other
+# Crucial: Allows other workflows to run concurrently while preventing duplicate runs of this workflow
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -45,7 +45,7 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
 
-      - name: Push ONLY ECMWF IFS 500mb graphics to WxViz (No GRIBs, Zero History Bloat)
+      - name: Push ONLY ECMWF IFS 500mb graphics to WxViz (Compressed, Zero Packfile Bloat)
         env:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
@@ -66,27 +66,33 @@ jobs:
             exit 0
           fi
 
-          # Back up ONLY the target PNG graphics outside the working tree
+          # Compress newly generated PNGs by ~60-70% with zero noticeable quality loss
+          sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
+          find "$TARGET_FOLDER" -type f -name "*.png" -exec pngquant --force --ext .png --quality=75-95 {} +
+
+          # Back up ONLY the compressed target PNG graphics outside the working tree
           TMP_OUT=$(mktemp -d)
           cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
 
-          for i in 1 2 3 4 5; do
-            echo "Push attempt $i of 5"
-            rm -rf /tmp/wxviz_target
-            mkdir -p /tmp/wxviz_target
-            cd /tmp/wxviz_target
+          for i in 1 2 3 4 5 6 7 8; do
+            echo "Push attempt $i of 8"
+            rm -rf /tmp/wxviz_fetch /tmp/wxviz_clean
+            mkdir -p /tmp/wxviz_fetch /tmp/wxviz_clean
 
+            # 1. Fetch latest working tree from WxViz into a disposable folder
+            cd /tmp/wxviz_fetch
             git init -b main
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@github.com"
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
-
-            # Pull latest shallow snapshot of WxViz
             if git fetch --depth=1 origin main 2>/dev/null; then
               git checkout -B main FETCH_HEAD
             fi
 
-            # Replace ONLY this specific level's folder inside Graphics/
+            # 2. Copy ONLY working files (no old .git packfile bloat!) into /tmp/wxviz_clean
+            rsync -a --exclude='.git' /tmp/wxviz_fetch/ /tmp/wxviz_clean/
+            rm -rf /tmp/wxviz_fetch
+
+            # 3. Replace ONLY this specific level's folder inside Graphics/
+            cd /tmp/wxviz_clean
             rm -rf "$TARGET_FOLDER"
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
@@ -94,43 +100,30 @@ jobs:
             # Final safeguard: strip any stray GRIB/NetCDF/IDX files
             find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Stage ONLY the Graphics folder (never touches website/ or .github/)
-            git add -A "$TARGET_FOLDER"
-
-            if git diff --cached --quiet; then
-              echo "No new changes in $TARGET_FOLDER, skipping push."
-              rm -rf "$TMP_OUT" /tmp/wxviz_target
-              exit 0
-            fi
-
-            # Amend existing commit if present (keeps .github/workflows tree identical & prevents history bloat)
-            if git rev-parse --verify HEAD >/dev/null 2>&1; then
-              git commit --amend -m "Automated Weather Maps Update"
-            else
-              git commit -m "Automated Weather Maps Update"
-            fi
-
-            # Purge unreferenced objects locally and check repo size
-            git reflog expire --expire=now --all
-            git gc --prune=now
+            # 4. Initialize a completely fresh single-commit .git (zero old packfiles)
+            git init -b main
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@github.com"
+            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
+            git add -A
+            git commit -m "Automated Weather Maps Update"
 
             GIT_SIZE_KB=$(du -sk .git | cut -f1)
-            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            echo "Clean .git size: $((GIT_SIZE_KB / 1024)) MB"
             if [ "$GIT_SIZE_KB" -gt 921600 ]; then
               echo "Error: Repository size exceeds 900 MB limit. Aborting push."
               exit 1
             fi
 
             if git push --force -u origin main; then
-              echo "Successfully pushed ONLY graphics to edrewitz/WxViz!"
-              rm -rf "$TMP_OUT" /tmp/wxviz_target
+              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
+              rm -rf "$TMP_OUT" /tmp/wxviz_clean
               exit 0
             fi
 
-            sleep 3
+            sleep $((RANDOM % 5 + 2))
           done
 
-          rm -rf "$TMP_OUT" /tmp/wxviz_target
-          echo "Failed to push after 5 attempts"
+          rm -rf "$TMP_OUT" /tmp/wxviz_clean
+          echo "Failed to push after 8 attempts"
           exit 1
-
