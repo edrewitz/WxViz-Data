@@ -50,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
           set -e
-          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/500"
+          TARGET_FOLDER="Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500"
           GH_HOST="github.com"
           REPO_PATH="edrewitz/WxViz.git"
 
@@ -172,7 +172,7 @@ jobs:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
           set -e
-          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/850"
+          TARGET_FOLDER="Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/850"
           GH_HOST="github.com"
           REPO_PATH="edrewitz/WxViz.git"
 
@@ -287,7 +287,7 @@ jobs:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
           set -e
-          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+          TARGET_FOLDER="Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/200"
           GH_HOST="github.com"
           REPO_PATH="edrewitz/WxViz.git"
 
