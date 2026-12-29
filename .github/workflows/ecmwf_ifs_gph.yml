@@ -73,13 +73,18 @@ jobs:
           for i in 1 2 3 4 5; do
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
-
-            # Shallow-clone WxViz to get latest files from all other workflows without history bloat
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" /tmp/wxviz_target
+            mkdir -p /tmp/wxviz_target
             cd /tmp/wxviz_target
 
+            git init -b main
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@github.com"
+            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
+
+            # Pull existing files from WxViz if main already exists; skip cleanly if repo is empty
+            if git fetch --depth=1 origin main 2>/dev/null; then
+              git checkout -B main FETCH_HEAD
+            fi
 
             # Replace ONLY this specific level's folder in WxViz
             rm -rf "$TARGET_FOLDER"
@@ -89,14 +94,13 @@ jobs:
             # Final safeguard: strip any stray GRIB/NetCDF/IDX files before staging
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Create a brand-new single-commit history (works even if WxViz is empty)
+            # Create a brand-new single-commit history
             if git rev-parse --verify HEAD >/dev/null 2>&1; then
               git checkout --orphan clean_main
               git add -A
               git commit -m "Automated Weather Maps Update"
               git branch -M clean_main main
             else
-              git checkout -B main
               git add -A
               git commit -m "Automated Weather Maps Update"
             fi
@@ -112,7 +116,7 @@ jobs:
               exit 1
             fi
 
-            if git push --force origin main; then
+            if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
@@ -185,12 +189,17 @@ jobs:
           for i in 1 2 3 4 5; do
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
-
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" /tmp/wxviz_target
+            mkdir -p /tmp/wxviz_target
             cd /tmp/wxviz_target
 
+            git init -b main
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@github.com"
+            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
+
+            if git fetch --depth=1 origin main 2>/dev/null; then
+              git checkout -B main FETCH_HEAD
+            fi
 
             rm -rf "$TARGET_FOLDER"
             mkdir -p "$TARGET_FOLDER"
@@ -204,7 +213,6 @@ jobs:
               git commit -m "Automated Weather Maps Update"
               git branch -M clean_main main
             else
-              git checkout -B main
               git add -A
               git commit -m "Automated Weather Maps Update"
             fi
@@ -219,7 +227,7 @@ jobs:
               exit 1
             fi
 
-            if git push --force origin main; then
+            if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
@@ -292,12 +300,17 @@ jobs:
           for i in 1 2 3 4 5; do
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
-
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" /tmp/wxviz_target
+            mkdir -p /tmp/wxviz_target
             cd /tmp/wxviz_target
 
+            git init -b main
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@github.com"
+            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
+
+            if git fetch --depth=1 origin main 2>/dev/null; then
+              git checkout -B main FETCH_HEAD
+            fi
 
             rm -rf "$TARGET_FOLDER"
             mkdir -p "$TARGET_FOLDER"
@@ -311,7 +324,6 @@ jobs:
               git commit -m "Automated Weather Maps Update"
               git branch -M clean_main main
             else
-              git checkout -B main
               git add -A
               git commit -m "Automated Weather Maps Update"
             fi
@@ -326,7 +338,7 @@ jobs:
               exit 1
             fi
 
-            if git push --force origin main; then
+            if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
