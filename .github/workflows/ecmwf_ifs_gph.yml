@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   ecmwf_ifs_gph_500:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout WxViz-Data repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -45,42 +45,76 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
 
-      - name: Commit and push ECMWF IFS 500mb graphics (Zero History Bloat)
+      - name: Push ECMWF IFS 500mb graphics to WxViz (No GRIBs, Zero History Bloat)
+        env:
+          GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/500"
+          DEST_REPO="edrewitz/WxViz"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
             exit 1
           fi
 
-          git add -A "$TARGET_FOLDER"
+          find "$TARGET_FOLDER" -type d -empty -delete
 
-          if git diff --cached --quiet; then
-            echo "No new changes to commit in $TARGET_FOLDER"
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
             exit 0
           fi
 
+          # Back up ONLY the target PNG graphics outside the working tree
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+
           for i in 1 2 3 4 5; do
             echo "Push attempt $i of 5"
+            rm -rf /tmp/wxviz_target
 
-            git fetch --depth=1 origin main
-            git reset --soft origin/main
+            # Shallow-clone WxViz to get latest files from all other workflows without history bloat
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com{DEST_REPO}.git" /tmp/wxviz_target
+            cd /tmp/wxviz_target
 
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            # Replace ONLY this specific level's folder in WxViz
+            rm -rf "$TARGET_FOLDER"
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            # Final safeguard: strip any stray GRIB/NetCDF/IDX files before staging
+            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+
+            # Create a brand-new single-commit history
             git checkout --orphan clean_main
             git add -A
             git commit -m "Automated Weather Maps Update"
+            git branch -M clean_main main
 
-            if git push --force origin clean_main:main; then
-              echo "Successfully pushed clean single-commit history!"
+            # Purge unreferenced objects locally and check repo size
+            git reflog expire --expire=now --all
+            git gc --prune=now
+
+            GIT_SIZE_KB=$(du -sk .git | cut -f1)
+            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
+              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
+              exit 1
+            fi
+
+            if git push --force origin main; then
+              echo "Successfully pushed clean graphics to ${DEST_REPO}!"
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
 
-            git checkout -B main origin/main
             sleep 3
           done
 
+          rm -rf "$TMP_OUT" /tmp/wxviz_target
           echo "Failed to push after 5 attempts"
           exit 1
 
@@ -88,7 +122,7 @@ jobs:
     needs: ecmwf_ifs_gph_500
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout WxViz-Data repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -117,42 +151,70 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_850.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_850.sh
 
-      - name: Commit and push ECMWF IFS 850mb graphics (Zero History Bloat)
+      - name: Push ECMWF IFS 850mb graphics to WxViz (No GRIBs, Zero History Bloat)
+        env:
+          GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/850"
+          DEST_REPO="edrewitz/WxViz"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
             exit 1
           fi
 
-          git add -A "$TARGET_FOLDER"
+          find "$TARGET_FOLDER" -type d -empty -delete
 
-          if git diff --cached --quiet; then
-            echo "No new changes to commit in $TARGET_FOLDER"
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
             exit 0
           fi
 
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+
           for i in 1 2 3 4 5; do
             echo "Push attempt $i of 5"
+            rm -rf /tmp/wxviz_target
 
-            git fetch --depth=1 origin main
-            git reset --soft origin/main
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com{DEST_REPO}.git" /tmp/wxviz_target
+            cd /tmp/wxviz_target
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            rm -rf "$TARGET_FOLDER"
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
             git checkout --orphan clean_main
             git add -A
             git commit -m "Automated Weather Maps Update"
+            git branch -M clean_main main
 
-            if git push --force origin clean_main:main; then
-              echo "Successfully pushed clean single-commit history!"
+            git reflog expire --expire=now --all
+            git gc --prune=now
+
+            GIT_SIZE_KB=$(du -sk .git | cut -f1)
+            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
+              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
+              exit 1
+            fi
+
+            if git push --force origin main; then
+              echo "Successfully pushed clean graphics to ${DEST_REPO}!"
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
 
-            git checkout -B main origin/main
             sleep 3
           done
 
+          rm -rf "$TMP_OUT" /tmp/wxviz_target
           echo "Failed to push after 5 attempts"
           exit 1
 
@@ -160,7 +222,7 @@ jobs:
     needs: ecmwf_ifs_gph_850
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout WxViz-Data repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -189,41 +251,69 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
 
-      - name: Commit and push ECMWF IFS 200mb graphics (Zero History Bloat)
+      - name: Push ECMWF IFS 200mb graphics to WxViz (No GRIBs, Zero History Bloat)
+        env:
+          GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+          DEST_REPO="edrewitz/WxViz"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
             exit 1
           fi
 
-          git add -A "$TARGET_FOLDER"
+          find "$TARGET_FOLDER" -type d -empty -delete
 
-          if git diff --cached --quiet; then
-            echo "No new changes to commit in $TARGET_FOLDER"
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
             exit 0
           fi
 
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+
           for i in 1 2 3 4 5; do
             echo "Push attempt $i of 5"
+            rm -rf /tmp/wxviz_target
 
-            git fetch --depth=1 origin main
-            git reset --soft origin/main
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com{DEST_REPO}.git" /tmp/wxviz_target
+            cd /tmp/wxviz_target
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            rm -rf "$TARGET_FOLDER"
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
             git checkout --orphan clean_main
             git add -A
             git commit -m "Automated Weather Maps Update"
+            git branch -M clean_main main
 
-            if git push --force origin clean_main:main; then
-              echo "Successfully pushed clean single-commit history!"
+            git reflog expire --expire=now --all
+            git gc --prune=now
+
+            GIT_SIZE_KB=$(du -sk .git | cut -f1)
+            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
+              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
+              exit 1
+            fi
+
+            if git push --force origin main; then
+              echo "Successfully pushed clean graphics to ${DEST_REPO}!"
+              rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
 
-            git checkout -B main origin/main
             sleep 3
           done
 
+          rm -rf "$TMP_OUT" /tmp/wxviz_target
           echo "Failed to push after 5 attempts"
           exit 1
