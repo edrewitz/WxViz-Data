@@ -37,8 +37,6 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 
 data_dir = (repo_root / "ECMWF_IFS" / "GPH").resolve()
 
-print(data_dir)
-
 #######################################################
 #### DOWNLOAD ECMWF IFS 500 MB GEOPOTENTIAL HEIGHT ####
 #######################################################
