@@ -51,6 +51,8 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/500"
+          GH_HOST="github.com"
+          REPO_PATH="edrewitz/WxViz.git"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -73,7 +75,7 @@ jobs:
             rm -rf /tmp/wxviz_target
 
             # Shallow-clone WxViz to get latest files from all other workflows without history bloat
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com" /tmp/wxviz_target
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" /tmp/wxviz_target
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
@@ -156,6 +158,8 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/850"
+          GH_HOST="github.com"
+          REPO_PATH="edrewitz/WxViz.git"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -176,7 +180,7 @@ jobs:
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
 
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com" /tmp/wxviz_target
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" /tmp/wxviz_target
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
@@ -255,6 +259,8 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+          GH_HOST="github.com"
+          REPO_PATH="edrewitz/WxViz.git"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -275,7 +281,7 @@ jobs:
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
 
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com" /tmp/wxviz_target
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" /tmp/wxviz_target
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
