@@ -1,7 +1,7 @@
 # WxViz-Data
 ## Data Pipelines for the WxViz viewer. 
 
-#### Pipeline Status
+#### Status
 
 [![ECMWF IFS - Geopotential Height \[850 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_850.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_850.yml)
 [![ECMWF IFS - Geopotential Height \[500 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_500.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_500.yml)
