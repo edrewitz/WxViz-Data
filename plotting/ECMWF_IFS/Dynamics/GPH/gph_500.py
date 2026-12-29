@@ -26,7 +26,7 @@ from datetime import(
 
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
-from wxdata import ecmwf_post_processing
+from wxdata import ecmwf_ifs
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
@@ -34,8 +34,6 @@ plt.rcParams['savefig.dpi'] = 200
 
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
-
-data_dir = (repo_root / "ECMWF_IFS" / "GPH").resolve()
 
 #######################################################
 #### DOWNLOAD ECMWF IFS 500 MB GEOPOTENTIAL HEIGHT ####
@@ -50,13 +48,11 @@ data_dir = (repo_root / "ECMWF_IFS" / "GPH").resolve()
 # Northern Bound = 90 (90°N)
 
 
-ds = ecmwf_post_processing.ecmwf_ifs_post_processing(data_dir,
-                                                    -180, 
-                                                    180, 
-                                                    90, 
-                                                    -90)
-
-ds = ds.sel(isobaricInhPa=500)
+ds = ecmwf_ifs(variables=['geopotential height'],
+              levels=[500],
+              clear_data=True,
+              source='ecmwf',
+              custom_directory=f"{repo_root}/ECMWF_IFS/GPH_500")
 
 runtime = pd.to_datetime(ds['valid_time'].values)
 
