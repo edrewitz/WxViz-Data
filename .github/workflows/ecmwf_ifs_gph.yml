@@ -51,7 +51,6 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/500"
-          DEST_REPO="edrewitz/WxViz"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -74,7 +73,7 @@ jobs:
             rm -rf /tmp/wxviz_target
 
             # Shallow-clone WxViz to get latest files from all other workflows without history bloat
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com{DEST_REPO}.git" /tmp/wxviz_target
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com" /tmp/wxviz_target
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
@@ -106,7 +105,7 @@ jobs:
             fi
 
             if git push --force origin main; then
-              echo "Successfully pushed clean graphics to ${DEST_REPO}!"
+              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
@@ -157,7 +156,6 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/850"
-          DEST_REPO="edrewitz/WxViz"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -178,7 +176,7 @@ jobs:
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
 
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com{DEST_REPO}.git" /tmp/wxviz_target
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com" /tmp/wxviz_target
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
@@ -206,7 +204,7 @@ jobs:
             fi
 
             if git push --force origin main; then
-              echo "Successfully pushed clean graphics to ${DEST_REPO}!"
+              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
@@ -257,7 +255,6 @@ jobs:
         run: |
           set -e
           TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
-          DEST_REPO="edrewitz/WxViz"
 
           if [ ! -d "$TARGET_FOLDER" ]; then
             echo "Error: $TARGET_FOLDER does not exist"
@@ -278,7 +275,7 @@ jobs:
             echo "Push attempt $i of 5"
             rm -rf /tmp/wxviz_target
 
-            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com{DEST_REPO}.git" /tmp/wxviz_target
+            git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com" /tmp/wxviz_target
             cd /tmp/wxviz_target
 
             git config user.name "github-actions[bot]"
@@ -306,7 +303,7 @@ jobs:
             fi
 
             if git push --force origin main; then
-              echo "Successfully pushed clean graphics to ${DEST_REPO}!"
+              echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               rm -rf "$TMP_OUT" /tmp/wxviz_target
               exit 0
             fi
