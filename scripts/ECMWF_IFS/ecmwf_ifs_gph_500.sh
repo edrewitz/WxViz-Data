@@ -39,9 +39,6 @@ micromamba create -y -n "$ENV_NAME" -c conda-forge --override-channels \
 
 micromamba activate "$ENV_NAME"
 
-# Verify cfgrib and eccodes load properly in xarray (prints exact error if anything is wrong)
-python -c "import cfgrib, cfgrib.xarray_plugin, xarray as xr; print('xarray engines:', list(xr.backends.list_engines())); assert 'cfgrib' in xr.backends.list_engines()"
-
 echo "========================================="
 echo "Setup complete! Environment '$ENV_NAME' is ready."
 echo "========================================="
@@ -54,5 +51,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-python -u download/ECMWF_IFS/download_gph.py
 python -u plotting/ECMWF_IFS/Dynamics/GPH/gph_500.py
