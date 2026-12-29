@@ -34,7 +34,7 @@ plt.rcParams['savefig.dpi'] = 200
 # Get the absolute directory where this python script is located in the WxViz GitHub Repository
 repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().parents[1])
 
-data_dir = (repo_root / "ECMWF_IFS" / "gph_850").resolve()
+data_dir = (repo_root / "ECMWF_IFS" / "GPH").resolve()
 
 #######################################################
 #### DOWNLOAD ECMWF IFS 850 MB GEOPOTENTIAL HEIGHT ####
