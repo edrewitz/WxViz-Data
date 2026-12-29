@@ -1,0 +1,217 @@
+# Global Forecast System (GFS) Pipeline Workflow - Temperature
+name: GFS - Temperature
+
+on:
+  workflow_dispatch:
+
+# Crucial: Queues this workflow with your others so force-pushes never overwrite each other
+concurrency:
+  group: repo-push-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gfs_temp_850:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
+
+      - name: Clean old 850mb graphics before generating new ones
+        run: |
+          TARGET_FOLDER="Graphics/GFS/Temperature/850/"
+          if [ -d "$TARGET_FOLDER" ]; then
+            find "$TARGET_FOLDER" -type f -delete
+          fi
+
+      - name: Run GFS 850mb Temperature Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_temp_850.sh
+          bash -x scripts/GFS0P25/gfs_temp_850.sh
+
+      - name: Commit and push GFS 850mb Temperature Graphics
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/GFS/Temperature/850/"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          find "$TARGET_FOLDER" -type d -empty -delete
+
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
+            exit 0
+          fi
+
+          # Back up newly generated graphics outside the git working tree
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+
+          for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
+            # Pull latest snapshot from other workflows and sync working tree
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+
+            # Replace target folder with fresh graphics
+            rm -rf "$TARGET_FOLDER"
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            # Create a brand-new single-commit history
+            git checkout --orphan temp_branch
+            git add -A
+            git commit -m "Automated Weather Maps Update"
+            git branch -M temp_branch main
+
+            # Purge unreferenced objects locally and check repo size
+            git reflog expire --expire=now --all
+            git gc --prune=now
+
+            GIT_SIZE_KB=$(du -sk .git | cut -f1)
+            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
+              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
+              exit 1
+            fi
+
+            if git push --force origin main; then
+              echo "Successfully pushed!"
+              rm -rf "$TMP_OUT"
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          rm -rf "$TMP_OUT"
+          echo "Failed to push after 5 attempts"
+          exit 1
+
+  gfs_temp_2m:
+    needs: gfs_temp_850
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
+
+      - name: Clean old 2m graphics before generating new ones
+        run: |
+          TARGET_FOLDER="Graphics/GFS/Temperature/2m/"
+          if [ -d "$TARGET_FOLDER" ]; then
+            find "$TARGET_FOLDER" -type f -delete
+          fi
+
+      - name: Run GFS 2m Temperature Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          sed -i 's/\r$//' scripts/GFS0P25/gfs_temp_2m.sh
+          bash -x scripts/GFS0P25/gfs_temp_2m.sh
+
+      - name: Commit and push GFS 2m Temperature Graphics
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/GFS/Temperature/2m/"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          find "$TARGET_FOLDER" -type d -empty -delete
+
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
+            exit 0
+          fi
+
+          # Back up newly generated graphics outside the git working tree
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+
+          for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
+            # Pull latest snapshot from other workflows and sync working tree
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+
+            # Replace target folder with fresh graphics
+            rm -rf "$TARGET_FOLDER"
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            # Create a brand-new single-commit history
+            git checkout --orphan temp_branch
+            git add -A
+            git commit -m "Automated Weather Maps Update"
+            git branch -M temp_branch main
+
+            # Purge unreferenced objects locally and check repo size
+            git reflog expire --expire=now --all
+            git gc --prune=now
+
+            GIT_SIZE_KB=$(du -sk .git | cut -f1)
+            echo "Current .git size: $((GIT_SIZE_KB / 1024)) MB"
+            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
+              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
+              exit 1
+            fi
+
+            if git push --force origin main; then
+              echo "Successfully pushed!"
+              rm -rf "$TMP_OUT"
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          rm -rf "$TMP_OUT"
+          echo "Failed to push after 5 attempts"
+          exit 1

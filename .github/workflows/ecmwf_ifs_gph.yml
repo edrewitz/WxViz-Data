@@ -1,0 +1,229 @@
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - Geopotential Height
+name: ECMWF IFS - Geopotential Height
+
+on:
+  workflow_dispatch:
+
+# Crucial: Queues this workflow with your others so force-pushes never overwrite each other
+concurrency:
+  group: repo-push-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  ecmwf_ifs_gph_500:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: false
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          set -e
+          sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
+          source scripts/ECMWF_IFS/ecmwf_ifs_gph_500.sh
+
+      - name: Commit and push ECMWF IFS 500mb graphics (Zero History Bloat)
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/500"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -A "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
+            git fetch --depth=1 origin main
+            git reset --soft origin/main
+
+            git checkout --orphan clean_main
+            git add -A
+            git commit -m "Automated Weather Maps Update"
+
+            if git push --force origin clean_main:main; then
+              echo "Successfully pushed clean single-commit history!"
+              exit 0
+            fi
+
+            git checkout -B main origin/main
+            sleep 3
+          done
+
+          echo "Failed to push after 5 attempts"
+          exit 1
+
+  ecmwf_ifs_gph_850:
+    needs: ecmwf_ifs_gph_500
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: false
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          set -e
+          sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_850.sh
+          source scripts/ECMWF_IFS/ecmwf_ifs_gph_850.sh
+
+      - name: Commit and push ECMWF IFS 850mb graphics (Zero History Bloat)
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/850"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -A "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
+            git fetch --depth=1 origin main
+            git reset --soft origin/main
+
+            git checkout --orphan clean_main
+            git add -A
+            git commit -m "Automated Weather Maps Update"
+
+            if git push --force origin clean_main:main; then
+              echo "Successfully pushed clean single-commit history!"
+              exit 0
+            fi
+
+            git checkout -B main origin/main
+            sleep 3
+          done
+
+          echo "Failed to push after 5 attempts"
+          exit 1
+
+  ecmwf_ifs_gph_200:
+    needs: ecmwf_ifs_gph_850
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: false
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          set -e
+          sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
+          source scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
+
+      - name: Commit and push ECMWF IFS 200mb graphics (Zero History Bloat)
+        run: |
+          set -e
+          TARGET_FOLDER="Graphics/ECMWF IFS/Dynamics/Geopotential Height/200"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          git add -A "$TARGET_FOLDER"
+
+          if git diff --cached --quiet; then
+            echo "No new changes to commit in $TARGET_FOLDER"
+            exit 0
+          fi
+
+          for i in 1 2 3 4 5; do
+            echo "Push attempt $i of 5"
+
+            git fetch --depth=1 origin main
+            git reset --soft origin/main
+
+            git checkout --orphan clean_main
+            git add -A
+            git commit -m "Automated Weather Maps Update"
+
+            if git push --force origin clean_main:main; then
+              echo "Successfully pushed clean single-commit history!"
+              exit 0
+            fi
+
+            git checkout -B main origin/main
+            sleep 3
+          done
+
+          echo "Failed to push after 5 attempts"
+          exit 1
