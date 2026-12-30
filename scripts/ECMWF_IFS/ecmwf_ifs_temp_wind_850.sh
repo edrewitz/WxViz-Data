@@ -28,7 +28,7 @@ echo "Creating $ENV_NAME Environment..."
 echo "Installing wxdata package..."
 echo "========================================="
 
-micromamba create -y -n "$ENV_NAME" -c conda-forge --override-channels python=3.13 wxdata openjpeg libaec
+micromamba create -y -n "$ENV_NAME" -c conda-forge --override-channels python=3.13 wxdata
 
 echo "========================================="
 echo "Setup complete! Environment '$ENV_NAME' is ready."

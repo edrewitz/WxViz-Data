@@ -100,10 +100,7 @@ cmap = LinearSegmentedColormap.from_list("temperature", colors)
 # Northern Bound = 90 (90°N)
 
 
-ds = ecmwf_ifs(variables=['temperature',
-                        'u-wind component',
-                        'v-wind component'],
-                        convert_temperature=False,
+ds = ecmwf_ifs(variables=['temperature'],
                         levels=[850],
                         source='ecmwf',
                         clear_data=True,
@@ -111,8 +108,8 @@ ds = ecmwf_ifs(variables=['temperature',
 
 
 # CONVERT FROM M/S TO KTS
-ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
-ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
+#ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
+#ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
 
 print(ds['air_temperature'].values)
 print(ds['u_wind_component'].values)
