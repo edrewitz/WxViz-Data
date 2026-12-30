@@ -42,4 +42,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS_ENS/Temperature/850/temperature_wind_850_mean.py
+micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS_ENS/temperature_wind_850_mean.py

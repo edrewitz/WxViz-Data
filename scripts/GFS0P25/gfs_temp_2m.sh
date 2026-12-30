@@ -42,4 +42,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-micromamba run -n "$ENV_NAME" python -u plotting/GFS/Temperature/2m/temperature_2m.py
+micromamba run -n "$ENV_NAME" python -u plotting/GFS/temperature_2m.py

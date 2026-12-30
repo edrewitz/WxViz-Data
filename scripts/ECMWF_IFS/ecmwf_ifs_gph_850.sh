@@ -42,4 +42,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/Dynamics/GPH/gph_850.py
+micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/gph_850.py

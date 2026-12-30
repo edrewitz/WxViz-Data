@@ -51,4 +51,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-python -u plotting/ECMWF_IFS/Dynamics/GPH/gph_500.py
+python -u plotting/ECMWF_IFS/gph_500.py
