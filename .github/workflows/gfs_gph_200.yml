@@ -4,9 +4,9 @@ name: GFS - Geopotential Height [200 MB]
 on:
   workflow_dispatch:
 
-# Shared queue prevents concurrent workflows from overwriting each other on push
+# Allows other workflows to run concurrently while preventing duplicate runs of this workflow
 concurrency:
-  group: wxviz-graphics-pipeline
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
@@ -85,7 +85,7 @@ jobs:
             FETCH_DIR=$(mktemp -d)
             CLEAN_DIR=$(mktemp -d)
 
-            # 1. Fetch latest working tree from WxViz (abort on failure instead of pushing an empty repo)
+            # 1. Fetch latest working tree from WxViz & capture current commit SHA for atomic lease check
             cd "$FETCH_DIR"
             git init -b main
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
@@ -96,6 +96,7 @@ jobs:
               sleep $((RANDOM % 5 + 3))
               continue
             fi
+            EXPECTED_SHA=$(git rev-parse FETCH_HEAD)
             git checkout -B main FETCH_HEAD
 
             # 2. Copy ONLY working files (zero old .git packfiles) into $CLEAN_DIR
@@ -150,7 +151,7 @@ jobs:
             GIT_SIZE_KB=$(du -sk .git | cut -f1)
             echo "Clean .git size: $((GIT_SIZE_KB / 1024)) MB"
 
-            if git push --force -u origin main; then
+            if git push --force-with-lease="refs/heads/main:${EXPECTED_SHA}" -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
               exit 0
             fi
