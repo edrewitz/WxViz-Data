@@ -87,9 +87,9 @@ colors = ['indigo',
 
 cmap = LinearSegmentedColormap.from_list("temperature", colors)
 
-#################################################
-#### DOWNLOAD ECMWF IFS 850 MB TEMPERATURE ######
-#################################################
+########################################################
+#### DOWNLOAD ECMWF IFS 850 MB TEMPERATURE & WIND ######
+########################################################
 
 ### SOURCE: ECMWF Open-Data ###
 
