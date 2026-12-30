@@ -118,9 +118,6 @@ wind = ecmwf_ifs(variables=['u-wind component',
 ds['u_wind_component'] = wind['u_wind_component'] * 1.94384
 ds['v_wind_component'] = wind['v_wind_component'] * 1.94384
 
-print(ds['air_temperature'].values)
-print(ds['u_wind_component'].values)
-print(ds['v_wind_component'].values)
 
 runtime = pd.to_datetime(ds['valid_time'].values)
 
