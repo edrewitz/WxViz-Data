@@ -85,7 +85,8 @@ os.makedirs(target_folder_af, exist_ok=True)
 os.makedirs(target_folder_me, exist_ok=True)
 os.makedirs(target_folder_as, exist_ok=True)
 os.makedirs(target_folder_ausnz, exist_ok=True)
-
+os.makedirs(target_folder_nh, exist_ok=True)
+os.makedirs(target_folder_sh, exist_ok=True)
 
 #### GLOBAL ####
 # Clears out old image files if they exist
