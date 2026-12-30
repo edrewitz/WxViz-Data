@@ -40,28 +40,28 @@ from wxdata import ecmwf_ifs
 global_decimate = 100
 na_decimate = 50
 conus_decimate = 15
-eu_decimate = 30
-sa_decimate = 50
-af_decimate = 50
-me_decimate = 30
-as_decimate = 70
-ausnz_decimate = 40
+eu_decimate = 15
+sa_decimate = 30
+af_decimate = 30
+me_decimate = 20
+as_decimate = 50
+ausnz_decimate = 20
 use_decimate = 5
 usw_decimate = 5
 usne_decimate = 3
 usse_decimate = 3
-usnw_decimate = 3
-ussw_decimate = 3
+usnw_decimate = 4
+ussw_decimate = 4
 usc_decimate = 3
-usma_decimate = 3
+usma_decimate = 2
 usmw_decimate = 3
 usnp_decimate = 3
 ussp_decimate = 3
 usnr_decimate = 3
 ussr_decimate = 3
 ussi_decimate = 3
-usak_decimate = 5
-ushi_decimate = 3
+usak_decimate = 10
+ushi_decimate = 2
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
@@ -101,8 +101,8 @@ cmap = LinearSegmentedColormap.from_list("temperature", colors)
 
 
 ds = ecmwf_ifs(variables=['temperature',
-                          'u-wind component',
-                          'v-wind component'],
+                        'u-wind component',
+                        'v-wind component'],
                         levels=[850],
                         source='ecmwf',
                         clear_data=True,
@@ -856,7 +856,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
-                   fontsize=8, 
+                   fontsize=7, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -871,7 +871,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=7, 
+                    fontsize=6, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),

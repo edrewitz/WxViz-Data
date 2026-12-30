@@ -36,7 +36,7 @@ jobs:
       - name: Configure Git identity
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
 
       - name: Run ECMWF IFS Ensemble Temperature Pipeline Shell Script
         shell: bash -l {0}
@@ -74,12 +74,15 @@ jobs:
 
           for i in 1 2 3 4 5 6 7 8; do
             echo "Push attempt $i of 8"
-            rm -rf /tmp/wxviz_fetch /tmp/wxviz_clean
+            cd /tmp
+            rm -rf /tmp/wxviz_fetch /tmp/wxviz_clean 2>/dev/null || true
             mkdir -p /tmp/wxviz_fetch /tmp/wxviz_clean
 
             # 1. Fetch latest working tree from WxViz into a disposable folder
             cd /tmp/wxviz_fetch
             git init -b main
+            git config gc.auto 0
+            git config maintenance.auto false
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
             if git fetch --depth=1 origin main 2>/dev/null; then
               git checkout -B main FETCH_HEAD
@@ -87,7 +90,8 @@ jobs:
 
             # 2. Copy ONLY working files (zero old .git packfiles) into /tmp/wxviz_clean
             rsync -a --exclude='.git' /tmp/wxviz_fetch/ /tmp/wxviz_clean/
-            rm -rf /tmp/wxviz_fetch
+            cd /tmp
+            rm -rf /tmp/wxviz_fetch 2>/dev/null || true
 
             # 3. Merge new graphics WITHOUT deleting previous model runs
             cd /tmp/wxviz_clean
@@ -131,8 +135,10 @@ jobs:
 
             # 4. Initialize a completely fresh single-commit .git
             git init -b main
+            git config gc.auto 0
+            git config maintenance.auto false
             git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.email "41898282+github-actions[bot]@github.com"
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
             git add -A
             git commit -m "Automated Weather Maps Update"
@@ -142,13 +148,16 @@ jobs:
 
             if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
-              rm -rf "$TMP_OUT" /tmp/wxviz_clean
+              cd /tmp
+              rm -rf "$TMP_OUT" /tmp/wxviz_clean 2>/dev/null || true
               exit 0
             fi
 
+            cd /tmp
             sleep $((RANDOM % 5 + 2))
           done
 
-          rm -rf "$TMP_OUT" /tmp/wxviz_clean
+          cd /tmp
+          rm -rf "$TMP_OUT" /tmp/wxviz_clean 2>/dev/null || true
           echo "Failed to push after 8 attempts"
           exit 1
