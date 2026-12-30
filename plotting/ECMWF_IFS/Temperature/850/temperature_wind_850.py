@@ -110,8 +110,8 @@ ds = ecmwf_ifs(variables=['temperature',
 
 
 # CONVERT FROM M/S TO KTS
-#ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
-#ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
+ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
+ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
 
 runtime = pd.to_datetime(ds['valid_time'].values)
 
