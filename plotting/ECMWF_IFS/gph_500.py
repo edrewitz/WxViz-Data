@@ -1296,7 +1296,7 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
+    c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
                    levels=np.arange(480, 604, 4), 
@@ -1308,7 +1308,7 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
-    cs = ax.contourf(ds['longitude'], 
+    cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
                    levels=np.arange(480, 604, 4), 
@@ -1430,7 +1430,7 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
+    c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
                    levels=np.arange(480, 604, 4), 
@@ -1442,7 +1442,7 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
-    cs = ax.contourf(ds['longitude'], 
+    cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
                    levels=np.arange(480, 604, 4), 
