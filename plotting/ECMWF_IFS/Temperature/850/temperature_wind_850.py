@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# This script plots ECMWF IFS 850 MB Temperature
+# This script plots ECMWF IFS 850 MB Temperature & Wind
 
 # This script was written by Eric J. Drewitz
 
@@ -16,6 +16,7 @@ import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
 import metpy.calc as mpcalc
+import metpy.plots as mpplots
 import gc
 import shutil
 
@@ -34,6 +35,33 @@ from shapeography import(
 
 from pathlib import Path
 from wxdata import ecmwf_ifs
+
+#### DECIMATION FOR WIND BARB SPACING ####
+global_decimate = 100
+na_decimate = 50
+conus_decimate = 15
+eu_decimate = 30
+sa_decimate = 50
+af_decimate = 50
+me_decimate = 30
+as_decimate = 70
+ausnz_decimate = 40
+use_decimate = 5
+usw_decimate = 5
+usne_decimate = 3
+usse_decimate = 3
+usnw_decimate = 3
+ussw_decimate = 3
+usc_decimate = 3
+usma_decimate = 3
+usmw_decimate = 3
+usnp_decimate = 3
+ussp_decimate = 3
+usnr_decimate = 3
+ussr_decimate = 3
+ussi_decimate = 3
+usak_decimate = 5
+ushi_decimate = 3
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
@@ -72,42 +100,48 @@ cmap = LinearSegmentedColormap.from_list("temperature", colors)
 # Northern Bound = 90 (90°N)
 
 
-ds = ecmwf_ifs(variables=['temperature'],
+ds = ecmwf_ifs(variables=['temperature',
+                          'u-wind component',
+                          'v-wind component'],
                         levels=[850],
                         source='ecmwf',
                         clear_data=True,
-                        custom_directory=f"{repo_root}/ECMWF_IFS/T_850")
+                        custom_directory=f"{repo_root}/ECMWF_IFS/T_WIND_850")
 
+
+# CONVERT FROM M/S TO KTS
+ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
+ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
 
 runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### IMAGE PATHS ###
 
-target_folder_global = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_na = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_conus = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_eu = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_sa = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/South America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_af = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/Africa/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_me = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/Middle East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_as = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/Asia/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ausnz = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/Australia New Zealand/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_use = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usw = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - West/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usne = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Northeast/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usse = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Southeast/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ussw = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Southwest/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usnw = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Northwest/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usc = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Central/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usma = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Mid Atlantic/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usmw = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Midwest/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usnp = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Northern Plains/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ussp = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Southern Plains/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usnr = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Northern Rockies/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ussr = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Southern Rockies/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ussi = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Sierra/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_usak = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Alaska/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ushi = os.path.join(repo_root, f"Graphics/ECMWF IFS/Temperature/850/US - Hawaii/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_global = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_na = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_conus = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_eu = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_sa = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/South America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_af = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Africa/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_me = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Middle East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_as = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Asia/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ausnz = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Australia New Zealand/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_use = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usw = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - West/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usne = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northeast/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usse = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southeast/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ussw = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southwest/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usnw = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northwest/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usc = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Central/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usma = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Mid Atlantic/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usmw = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Midwest/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usnp = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northern Plains/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ussp = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southern Plains/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usnr = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northern Rockies/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ussr = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southern Rockies/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ussi = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Sierra/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_usak = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Alaska/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ushi = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Hawaii/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -204,9 +238,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::global_decimate], 
+                                      ds['latitude'][::global_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::global_decimate, ::global_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::global_decimate, ::global_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -338,9 +391,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::na_decimate], 
+                                      ds['latitude'][::na_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -472,9 +544,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::conus_decimate], 
+                                      ds['latitude'][::conus_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -598,9 +689,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::eu_decimate], 
+                                      ds['latitude'][::eu_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=6, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -724,9 +834,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::sa_decimate], 
+                                      ds['latitude'][::sa_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -850,9 +979,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::af_decimate], 
+                                      ds['latitude'][::af_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -976,9 +1124,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::me_decimate], 
+                                      ds['latitude'][::me_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=6, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1102,9 +1269,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::as_decimate], 
+                                      ds['latitude'][::as_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1228,9 +1414,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ausnz_decimate], 
+                                      ds['latitude'][::ausnz_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1384,9 +1589,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::use_decimate], 
+                                      ds['latitude'][::use_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1526,9 +1750,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usw_decimate], 
+                                      ds['latitude'][::usw_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1668,9 +1911,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usne_decimate], 
+                                      ds['latitude'][::usne_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1810,9 +2072,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usse_decimate], 
+                                      ds['latitude'][::usse_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -1952,9 +2233,27 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussw_decimate], 
+                                      ds['latitude'][::ussw_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2094,9 +2393,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnw_decimate], 
+                                      ds['latitude'][::usnw_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2236,9 +2554,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usc_decimate], 
+                                      ds['latitude'][::usc_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2378,9 +2715,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usma_decimate], 
+                                      ds['latitude'][::usma_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2520,9 +2876,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usmw_decimate], 
+                                      ds['latitude'][::usmw_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2662,9 +3037,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnp_decimate], 
+                                      ds['latitude'][::usnp_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2804,9 +3198,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussp_decimate], 
+                                      ds['latitude'][::ussp_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -2946,9 +3359,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnr_decimate], 
+                                      ds['latitude'][::usnr_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -3088,9 +3520,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussr_decimate], 
+                                      ds['latitude'][::ussr_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -3230,9 +3681,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussi_decimate], 
+                                      ds['latitude'][::ussi_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -3372,9 +3842,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usak_decimate], 
+                                      ds['latitude'][::usak_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -3514,9 +4003,28 @@ for i in range(0, len(ds['step']), 1):
                  pad=0.01,
                  ticks=np.arange(-30, 40, 10))
     
+    # Creates a 2-D grid for the coordinates of our wind barb
+    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ushi_decimate], 
+                                      ds['latitude'][::ushi_decimate])
+
+    # Defines how our wind barbs will be plotted
+    barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
+                                    transform=ccrs.PlateCarree(), 
+                                    clip_on=True)
+
+    # Finds the values of u and v at the points our wind barbs will be plotted
+    u = ds['u_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
+    v = ds['v_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
+
+    # Plots our wind barbs
+    barbs.plot_barb(u, 
+                  v,
+                  color='black',
+                  length=4.5)
+    
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
                    fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -3570,31 +4078,31 @@ print(f"ECMWF IFS 0.25x0.25 Degree 850 MB Temperature U.S. Hawaii Saved To: f:{t
 
 cutoff = runtime - timedelta(hours=24)
 
-base_paths = [Path(f"Graphics/ECMWF IFS/Temperature/850/Global/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/North America/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/CONUS/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/Europe/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/South America/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/Africa/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/Middle East/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/Asia/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/Australia New Zealand/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - East/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - West/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Northeast/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Southeast/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Southwest/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Northwest/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Central/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Mid Atlantic/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Midwest/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Northern Plains/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Southern Plains/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Northern Rockies/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Southern Rockies/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Sierra/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Alaska/"),
-              Path(f"Graphics/ECMWF IFS/Temperature/850/US - Hawaii/")]
+base_paths = [Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Global/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/North America/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/CONUS/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Europe/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/South America/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Africa/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Middle East/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Asia/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/Australia New Zealand/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - East/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - West/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northeast/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southeast/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southwest/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northwest/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Central/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Mid Atlantic/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Midwest/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northern Plains/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southern Plains/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Northern Rockies/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Southern Rockies/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Sierra/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Alaska/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Temperature & Wind/850/US - Hawaii/")]
 
 for base_path in base_paths:
     for date_dir in base_path.iterdir():

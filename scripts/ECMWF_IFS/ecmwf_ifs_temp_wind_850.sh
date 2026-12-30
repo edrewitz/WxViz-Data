@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # Define environment name
-ENV_NAME="ecmwf_ifs_temp_850"
+ENV_NAME="ecmwf_ifs_temp_wind_850"
 
 echo "========================================="
 echo "Setting up Micromamba & environment: $ENV_NAME"
@@ -42,4 +42,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/Temperature/850/temperature_850.py
+micromamba run -n "$ENV_NAME" python -u plotting/ECMWF_IFS/Temperature/850/temperature_wind_850.py

@@ -10,8 +10,8 @@
 *.zsh text eol=lf diff=shell
 
 # YAML / GitHub Actions
-*.yml text eol=lf
-*.yaml text eol=lf
+.github/workflows/*.yml text eol=lf
+.github/workflows/*.yaml text eol=lf
 
 # Web (HTML, CSS, JavaScript)
 *.html text eol=lf diff=html

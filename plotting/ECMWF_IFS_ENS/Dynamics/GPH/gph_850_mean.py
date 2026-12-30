@@ -56,15 +56,15 @@ ds = ecmwf_ifs_ens(variables=['geopotential height'],
 runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### IMAGE PATHS ###
-target_folder_global = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_na = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_conus = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_eu = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_sa = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/South America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_af = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Africa/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_me = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Middle East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_as = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Asia/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_ausnz = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Australia New Zealand/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_global = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_na = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_conus = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/CONUS/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_eu = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Europe/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_sa = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/South America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_af = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Africa/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_me = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Middle East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_as = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Asia/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_ausnz = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Australia New Zealand/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -1234,15 +1234,15 @@ print(f"ECMWF IFS ENS MEAN 0.25x0.25 Degree 850mb Geopotential Height Asia Saved
 
 cutoff = runtime - timedelta(hours=24)
 
-base_paths = [Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Global/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/North America/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/CONUS/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Europe/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/South America/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Africa/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Middle East/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Asia/"),
-              Path(f"Graphics/Maps/ECMWF IFS ENS MEAN/Dynamics/Geopotential Height/850/Australia New Zealand/")]
+base_paths = [Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Global/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/North America/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/CONUS/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Europe/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/South America/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Africa/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Middle East/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Asia/"),
+              Path(f"Graphics/Maps/ECMWF IFS ENSEMBLE MEAN/Dynamics/Geopotential Height/850/Australia New Zealand/")]
 
 for base_path in base_paths:
     for date_dir in base_path.iterdir():
