@@ -27,6 +27,8 @@
 *.bash linguist-detectable=true
 *.yml linguist-detectable=true
 *.yaml linguist-detectable=true
+.github/workflows/*.yml linguist-vendored=false linguist-detectable=true
+.github/workflows/*.yaml linguist-vendored=false linguist-detectable=true
 *.html linguist-detectable=true
 *.htm linguist-detectable=true
 *.css linguist-detectable=true
