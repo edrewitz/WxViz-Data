@@ -4,9 +4,9 @@ name: ECMWF IFS - Geopotential Height [200 MB]
 on:
   workflow_dispatch:
 
-# Crucial: Allows other workflows to run concurrently while preventing duplicate runs of this workflow
+# Shared queue prevents concurrent workflows from overwriting each other on push
 concurrency:
-  group: ${{ github.workflow }}
+  group: wxviz-graphics-pipeline
   cancel-in-progress: false
 
 permissions:
@@ -45,7 +45,7 @@ jobs:
           sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
           source scripts/ECMWF_IFS/ecmwf_ifs_gph_200.sh
 
-      - name: Push ONLY ECMWF IFS 200mb graphics to WxViz (24h Window, Global PNG Compression)
+      - name: Push ONLY ECMWF IFS 200mb graphics to WxViz (2-Run Window, Fast PNG Compression)
         env:
           GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
         run: |
@@ -71,24 +71,32 @@ jobs:
           git config --global maintenance.auto false
           git config --global core.fsmonitor false
 
-          sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
+          # Skip Ubuntu needrestart service scan to save ~20-30 seconds
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq pngquant
 
-          # Back up ONLY the newly generated graphics outside the working tree
+          # Back up and compress ONLY the newly generated graphics ONCE before the retry loop
           TMP_OUT=$(mktemp -d)
           cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+          find "$TMP_OUT" -type f -name "*.png" -exec pngquant --skip-if-larger --force --ext .png --quality=65-85 {} + || true
 
           for i in 1 2 3 4 5 6 7 8; do
             echo "Push attempt $i of 8"
             FETCH_DIR=$(mktemp -d)
             CLEAN_DIR=$(mktemp -d)
 
-            # 1. Fetch latest working tree from WxViz into a disposable folder
+            # 1. Fetch latest working tree from WxViz (abort on failure instead of pushing an empty repo)
             cd "$FETCH_DIR"
             git init -b main
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
-            if git fetch --depth=1 origin main 2>/dev/null; then
-              git checkout -B main FETCH_HEAD
+            if ! git fetch --depth=1 origin main; then
+              echo "git fetch failed on attempt $i, retrying..."
+              cd /tmp
+              rm -rf "$FETCH_DIR" "$CLEAN_DIR" 2>/dev/null || true
+              sleep $((RANDOM % 5 + 3))
+              continue
             fi
+            git checkout -B main FETCH_HEAD
 
             # 2. Copy ONLY working files (zero old .git packfiles) into $CLEAN_DIR
             rsync -a --exclude='.git' "$FETCH_DIR/" "$CLEAN_DIR/"
@@ -101,12 +109,13 @@ jobs:
             # Strip any stray GRIB/NetCDF/IDX files anywhere in the repo
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Keep ONLY the 2 most recent model run folders (MM DD YYYY/HH) across ALL Graphics/
+            # Keep ONLY the 2 most recent model run folders (MM DD YYYY/HH) inside TARGET_FOLDER
             python3 -c '
           import os, shutil
           from datetime import datetime
 
-          for root, dirs, files in os.walk("Graphics", topdown=True):
+          target = os.environ["TARGET_FOLDER"]
+          for root, dirs, files in os.walk(target, topdown=True):
               runs = []
               for d in list(dirs):
                   full_date = os.path.join(root, d)
@@ -129,9 +138,6 @@ jobs:
                           os.rmdir(full_date)
                   dirs[:] = []
           '
-
-            # Compress ALL uncompressed PNGs across Graphics/ (skips already-compressed files automatically)
-            find Graphics -type f -name "*.png" -exec pngquant --skip-if-larger --force --ext .png --quality=65-85 {} + || true
 
             # 4. Initialize a completely fresh single-commit .git
             git init -b main
