@@ -100,7 +100,7 @@ jobs:
             # Strip any stray raw data files
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Keep ONLY the 4 most recent model run folders per variable/level across Graphics/
+            # Keep ONLY the 2 most recent model run folders per variable/level across Graphics/
             python3 -c '
           import os, shutil
           from datetime import datetime
@@ -120,7 +120,7 @@ jobs:
                       continue
               if runs:
                   runs.sort(key=lambda x: x[0], reverse=True)
-                  for _, old_run in runs[4:]:
+                  for _, old_run in runs[2:]:
                       shutil.rmtree(old_run, ignore_errors=True)
                   for d in list(dirs):
                       full_date = os.path.join(root, d)
