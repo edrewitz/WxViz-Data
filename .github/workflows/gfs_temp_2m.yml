@@ -66,6 +66,11 @@ jobs:
             exit 0
           fi
 
+          # Disable background GC and filesystem monitors globally before any git commands
+          git config --global gc.auto 0
+          git config --global maintenance.auto false
+          git config --global core.fsmonitor false
+
           sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
 
           TMP_OUT=$(mktemp -d)
@@ -73,25 +78,29 @@ jobs:
 
           for i in 1 2 3 4 5 6 7 8; do
             echo "Push attempt $i of 8"
-            rm -rf /tmp/wxviz_fetch /tmp/wxviz_clean
-            mkdir -p /tmp/wxviz_fetch /tmp/wxviz_clean
+            FETCH_DIR=$(mktemp -d)
+            CLEAN_DIR=$(mktemp -d)
 
-            cd /tmp/wxviz_fetch
+            # 1. Shallow fetch latest working tree (no git history downloaded)
+            cd "$FETCH_DIR"
             git init -b main
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
             if git fetch --depth=1 origin main 2>/dev/null; then
               git checkout -B main FETCH_HEAD
             fi
 
-            rsync -a --exclude='.git' /tmp/wxviz_fetch/ /tmp/wxviz_clean/
-            rm -rf /tmp/wxviz_fetch
+            # 2. Copy ONLY working files (zero .git packfiles)
+            rsync -a --exclude='.git' "$FETCH_DIR/" "$CLEAN_DIR/"
 
-            cd /tmp/wxviz_clean
+            # 3. Merge new graphics without deleting other models/runs
+            cd "$CLEAN_DIR"
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
+            # Strip any stray raw data files
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
+            # Keep ONLY the 4 most recent model run folders per variable/level across Graphics/
             python3 -c '
           import os, shutil
           from datetime import datetime
@@ -120,8 +129,10 @@ jobs:
                   dirs[:] = []
           '
 
+            # Compress all uncompressed PNGs
             find Graphics -type f -name "*.png" -exec pngquant --skip-if-larger --force --ext .png --quality=65-85 {} + || true
 
+            # 4. Create a fresh single-commit repository
             git init -b main
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@github.com"
@@ -134,13 +145,13 @@ jobs:
 
             if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
-              rm -rf "$TMP_OUT" /tmp/wxviz_clean
               exit 0
             fi
 
+            cd /tmp
+            rm -rf "$FETCH_DIR" "$CLEAN_DIR" 2>/dev/null || true
             sleep $((RANDOM % 5 + 2))
           done
 
-          rm -rf "$TMP_OUT" /tmp/wxviz_clean
           echo "Failed to push after 8 attempts"
           exit 1
