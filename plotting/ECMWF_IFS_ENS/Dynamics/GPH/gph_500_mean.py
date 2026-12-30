@@ -152,7 +152,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -286,7 +286,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -420,7 +420,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -546,7 +546,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -672,7 +672,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=8, 
+                   fontsize=7, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -687,7 +687,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=6, 
+                    fontsize=5, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -924,7 +924,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1050,7 +1050,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=8, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1184,7 +1184,7 @@ for i in range(0, len(ds['step']), 1):
 
     # Plot title
     plt.title(f"ECMWF IFS ENS MEAN 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
-                   fontsize=10, 
+                   fontsize=7, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
@@ -1199,7 +1199,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Secondary title for our model runtime
     plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
-                    fontsize=7, 
+                    fontsize=6, 
                     fontweight='bold',
                     bbox=dict(boxstyle='round', 
                                 facecolor='bisque'),
