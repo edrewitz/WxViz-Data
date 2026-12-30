@@ -26,7 +26,10 @@ from datetime import(
 
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
-from wxdata import ecmwf_ifs
+from wxdata import(
+    ecmwf_ifs,
+    cyclic_point
+)
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
@@ -66,6 +69,8 @@ target_folder_af = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Ge
 target_folder_me = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Middle East/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 target_folder_as = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Asia/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 target_folder_ausnz = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Australia New Zealand/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_nh = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Northern Hemisphere/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_sh = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Southern Hemisphere/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -1229,7 +1234,280 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Asia Saved To: f:{target_folder_ausnz}")
+print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Australia New Zealand Saved To: f:{target_folder_ausnz}")
+
+### RESOLVES THE 180 DEGREE MERIDIAN FOR HEMISPHERIC PLOTS ###
+
+geopotential_height, longitude = cyclic_point(ds,
+                                   'geopotential_height')
+
+#### NORTHERN HEMISPHERE ####
+# Clears out old image files if they exist
+try:
+    for file in os.listdir(f"{target_folder_nh}"):
+        os.remove(f"{target_folder_nh}/{file}")
+except Exception as e:
+    pass
+
+# Create our figure
+for i in range(0, len(ds['step']), 1):
+    fig = plt.figure(figsize=(12,12))
+    
+    # Create our subplot with a PlateCarree (lat/lon) projection
+    ax = fig.add_subplot(1,1,1, projection=ccrs.NorthPolarStereo())
+    
+    # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
+    ax.set_extent([-180, 180, 0, 90], ccrs.PlateCarree())
+    
+    # Add our features to the map 
+    # Add our coastlines
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
+                   linewidth=0.75, 
+                   zorder=3)
+    
+    # Add Borders
+    ax.add_feature(
+        cfeature.BORDERS.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    ax.add_feature(
+        cfeature.STATES.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
+    ax.add_feature(cfeature.OCEAN, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAKES, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAND, 
+                   color='navajowhite', 
+                   zorder=1)
+    
+    # 500mb Geopotential Height Contours
+    c = ax.contour(ds['longitude'], 
+                   ds['latitude'], 
+                   geopotential_height[i, :, :]/10, 
+                   levels=np.arange(480, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black', 
+                   linewidths=0.75)
+    
+    # Contour labels
+    ax.clabel(c, fontsize=6, inline=True)
+    
+    # 500mb Geopotential Height Filled Contours
+    cs = ax.contourf(ds['longitude'], 
+                   ds['latitude'], 
+                   geopotential_height[i, :, :]/10, 
+                   levels=np.arange(480, 604, 4), 
+                   transform=ccrs.PlateCarree(),
+                   alpha=0.25,
+                   cmap='jet',
+                   extend='both')
+    
+    # Create our colorbar for our filled contours
+    fig.colorbar(cs, 
+                 shrink=0.5, 
+                 pad=0.01,
+                 ticks=np.arange(480, 605, 5))
+    
+
+    # Plot title
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
+                   fontsize=10, 
+                   fontweight='bold',
+                   bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                   loc='left')
+    
+    # Extract our valid time as a datetime object
+    valid_time = pd.to_datetime(ds['valid_time'].values)
+    
+    # Gets our new forecast hour (eventhough we are plotting the initial frame)
+    times = ds['step'].values
+    forecast_time = valid_time + timedelta(hours=int(times[i]))
+    
+    # Secondary title for our model runtime
+    plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
+                    fontsize=7, 
+                    fontweight='bold',
+                    bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                    loc='right')
+    
+    # Adding my signature on the plot
+    ax.text(0, 
+            -0.001, 
+            f"Plot Created by Eric J. Drewitz at {now.strftime('%m/%d %H:%M')} UTC - Powered by WxData", 
+            transform=ax.transAxes, 
+            fontsize=6, 
+            fontweight='bold', 
+            bbox=dict(boxstyle='round', 
+                    facecolor='bisque'),
+            zorder=15)
+    
+    # Filename
+    if int(times[i]) < 10:
+        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+    elif int(times[i]) >= 10 and int(times[i]) < 100:
+        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+    else:
+        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+    
+    # Saves our frame to our graphics directory
+    fig.savefig(f"{target_folder_nh}/{filename}", bbox_inches='tight')
+    
+    fig.clf()
+    plt.close('all')
+    gc.collect()
+        
+print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Northern Hemisphere Saved To: f:{target_folder_nh}")
+
+#### SOUTHERN HEMISPHERE ####
+# Clears out old image files if they exist
+try:
+    for file in os.listdir(f"{target_folder_sh}"):
+        os.remove(f"{target_folder_sh}/{file}")
+except Exception as e:
+    pass
+
+# Create our figure
+for i in range(0, len(ds['step']), 1):
+    fig = plt.figure(figsize=(12,12))
+    
+    # Create our subplot with a PlateCarree (lat/lon) projection
+    ax = fig.add_subplot(1,1,1, projection=ccrs.SouthPolarStereo())
+    
+    # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
+    ax.set_extent([-180, 180, -90, 0], ccrs.PlateCarree())
+    
+    # Add our features to the map 
+    # Add our coastlines
+    ax.add_feature(cfeature.COASTLINE.with_scale('50m'), 
+                   linewidth=0.75, 
+                   zorder=3)
+    
+    # Add Borders
+    ax.add_feature(
+        cfeature.BORDERS.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    ax.add_feature(
+        cfeature.STATES.with_scale('50m'),
+        edgecolor='black',
+        facecolor='none',
+        linewidth=0.75,
+        zorder=10
+    )
+    
+    # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
+    ax.add_feature(cfeature.OCEAN, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAKES, 
+                   color='lightcyan', 
+                   zorder=1)
+    
+    ax.add_feature(cfeature.LAND, 
+                   color='navajowhite', 
+                   zorder=1)
+    
+    # 500mb Geopotential Height Contours
+    c = ax.contour(ds['longitude'], 
+                   ds['latitude'], 
+                   geopotential_height[i, :, :]/10, 
+                   levels=np.arange(480, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black', 
+                   linewidths=0.75)
+    
+    # Contour labels
+    ax.clabel(c, fontsize=6, inline=True)
+    
+    # 500mb Geopotential Height Filled Contours
+    cs = ax.contourf(ds['longitude'], 
+                   ds['latitude'], 
+                   geopotential_height[i, :, :]/10, 
+                   levels=np.arange(480, 604, 4), 
+                   transform=ccrs.PlateCarree(),
+                   alpha=0.25,
+                   cmap='jet',
+                   extend='both')
+    
+    # Create our colorbar for our filled contours
+    fig.colorbar(cs, 
+                 shrink=0.5, 
+                 pad=0.01,
+                 ticks=np.arange(480, 605, 5))
+    
+
+    # Plot title
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT", 
+                   fontsize=10, 
+                   fontweight='bold',
+                   bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                   loc='left')
+    
+    # Extract our valid time as a datetime object
+    valid_time = pd.to_datetime(ds['valid_time'].values)
+    
+    # Gets our new forecast hour (eventhough we are plotting the initial frame)
+    times = ds['step'].values
+    forecast_time = valid_time + timedelta(hours=int(times[i]))
+    
+    # Secondary title for our model runtime
+    plt.title(f"Forecast Valid: {forecast_time.strftime('%m/%d/%Y %H:00')} (t+{int(times[i])} HR)\nModel Initialization: {valid_time.strftime('%m/%d/%Y %H:00')} UTC", 
+                    fontsize=7, 
+                    fontweight='bold',
+                    bbox=dict(boxstyle='round', 
+                                facecolor='bisque'),
+                    loc='right')
+    
+    # Adding my signature on the plot
+    ax.text(0, 
+            -0.001, 
+            f"Plot Created by Eric J. Drewitz at {now.strftime('%m/%d %H:%M')} UTC - Powered by WxData", 
+            transform=ax.transAxes, 
+            fontsize=6, 
+            fontweight='bold', 
+            bbox=dict(boxstyle='round', 
+                    facecolor='bisque'),
+            zorder=15)
+    
+    # Filename
+    if int(times[i]) < 10:
+        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+    elif int(times[i]) >= 10 and int(times[i]) < 100:
+        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+    else:
+        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+    
+    # Saves our frame to our graphics directory
+    fig.savefig(f"{target_folder_sh}/{filename}", bbox_inches='tight')
+    
+    fig.clf()
+    plt.close('all')
+    gc.collect()
+        
+print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Southern Hemisphere Saved To: f:{target_folder_sh}")
 
 ### DELETES MODEL RUNS THAT ARE OVER 12 HOURS OLD ###
 
@@ -1243,7 +1521,9 @@ base_paths = [Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Gl
               Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Africa/"),
               Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Middle East/"),
               Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Asia/"),
-              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Australia New Zealand/")]
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Australia New Zealand/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Northern Hemisphere/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height/500/Southern Hemisphere/")]
 
 for base_path in base_paths:
     for date_dir in base_path.iterdir():

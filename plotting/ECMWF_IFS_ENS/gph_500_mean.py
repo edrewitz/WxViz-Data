@@ -1231,7 +1231,7 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS ENS MEAN 0.25x0.25 Degree 500mb Geopotential Height Asia Saved To: f:{target_folder_ausnz}")
+print(f"ECMWF IFS ENS MEAN 0.25x0.25 Degree 500mb Geopotential Height Australia New Zealand Saved To: f:{target_folder_ausnz}")
 
 ### DELETES MODEL RUNS THAT ARE OVER 12 HOURS OLD ###
 
