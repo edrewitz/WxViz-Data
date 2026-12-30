@@ -103,6 +103,7 @@ cmap = LinearSegmentedColormap.from_list("temperature", colors)
 ds = ecmwf_ifs(variables=['temperature',
                         'u-wind component',
                         'v-wind component'],
+                        convert_temperature=False,
                         levels=[850],
                         source='ecmwf',
                         clear_data=True,
