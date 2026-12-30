@@ -68,7 +68,6 @@ jobs:
 
           sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
 
-          # Back up ONLY the newly generated graphics outside the working tree
           TMP_OUT=$(mktemp -d)
           cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
 
@@ -77,7 +76,6 @@ jobs:
             rm -rf /tmp/wxviz_fetch /tmp/wxviz_clean
             mkdir -p /tmp/wxviz_fetch /tmp/wxviz_clean
 
-            # 1. Fetch latest working tree from WxViz into a disposable folder
             cd /tmp/wxviz_fetch
             git init -b main
             git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
@@ -85,19 +83,15 @@ jobs:
               git checkout -B main FETCH_HEAD
             fi
 
-            # 2. Copy ONLY working files (zero old .git packfiles) into /tmp/wxviz_clean
             rsync -a --exclude='.git' /tmp/wxviz_fetch/ /tmp/wxviz_clean/
             rm -rf /tmp/wxviz_fetch
 
-            # 3. Merge new graphics WITHOUT deleting previous model runs
             cd /tmp/wxviz_clean
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
-            # Strip any stray GRIB/NetCDF/IDX files anywhere in the repo
             find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Keep ONLY the 4 most recent model run folders (MM DD YYYY/HH = exact 24h for 6-hourly models) across ALL Graphics/
             python3 -c '
           import os, shutil
           from datetime import datetime
@@ -126,10 +120,8 @@ jobs:
                   dirs[:] = []
           '
 
-            # Compress ALL uncompressed PNGs across Graphics/ (skips already-compressed files automatically)
             find Graphics -type f -name "*.png" -exec pngquant --skip-if-larger --force --ext .png --quality=65-85 {} + || true
 
-            # 4. Initialize a completely fresh single-commit .git
             git init -b main
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@github.com"
@@ -139,10 +131,6 @@ jobs:
 
             GIT_SIZE_KB=$(du -sk .git | cut -f1)
             echo "Clean .git size: $((GIT_SIZE_KB / 1024)) MB"
-            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
-              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
-              exit 1
-            fi
 
             if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"

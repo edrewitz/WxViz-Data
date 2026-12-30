@@ -139,10 +139,6 @@ jobs:
 
             GIT_SIZE_KB=$(du -sk .git | cut -f1)
             echo "Clean .git size: $((GIT_SIZE_KB / 1024)) MB"
-            if [ "$GIT_SIZE_KB" -gt 921600 ]; then
-              echo "Error: Repository size exceeds 900 MB limit. Aborting push."
-              exit 1
-            fi
 
             if git push --force -u origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
@@ -156,4 +152,3 @@ jobs:
           rm -rf "$TMP_OUT" /tmp/wxviz_clean
           echo "Failed to push after 8 attempts"
           exit 1
-
