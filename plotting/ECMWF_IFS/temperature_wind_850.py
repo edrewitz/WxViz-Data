@@ -232,7 +232,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -385,7 +385,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -395,7 +395,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::na_decimate], 
@@ -538,7 +538,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -548,7 +548,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::conus_decimate], 
@@ -683,7 +683,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -693,7 +693,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::eu_decimate], 
@@ -828,7 +828,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -838,7 +838,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=1, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::sa_decimate], 
@@ -973,7 +973,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -983,7 +983,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.875, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::af_decimate], 
@@ -1118,7 +1118,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1128,7 +1128,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::me_decimate], 
@@ -1263,7 +1263,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1273,7 +1273,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::as_decimate], 
@@ -1408,7 +1408,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1418,7 +1418,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ausnz_decimate], 
@@ -1583,7 +1583,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1593,7 +1593,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::use_decimate], 
@@ -1744,7 +1744,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1754,7 +1754,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.775, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usw_decimate], 
@@ -1905,7 +1905,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -1915,7 +1915,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usne_decimate], 
@@ -2066,7 +2066,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2076,7 +2076,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usse_decimate], 
@@ -2227,7 +2227,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2237,7 +2237,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussw_decimate], 
@@ -2387,7 +2387,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2397,7 +2397,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.375, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnw_decimate], 
@@ -2548,7 +2548,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2558,7 +2558,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.7, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usc_decimate], 
@@ -2709,7 +2709,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2719,7 +2719,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.375, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usma_decimate], 
@@ -2870,7 +2870,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -2880,7 +2880,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.65, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usmw_decimate], 
@@ -3031,7 +3031,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3041,7 +3041,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnp_decimate], 
@@ -3192,7 +3192,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3202,7 +3202,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.75, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussp_decimate], 
@@ -3353,7 +3353,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3363,7 +3363,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnr_decimate], 
@@ -3514,7 +3514,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3524,7 +3524,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.7, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussr_decimate], 
@@ -3675,7 +3675,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3685,7 +3685,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.675, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussi_decimate], 
@@ -3836,7 +3836,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -3846,7 +3846,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usak_decimate], 
@@ -3997,7 +3997,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
                    ds['air_temperature'][i, :, :], 
-                   levels=np.arange(-30, 31, 1), 
+                   levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap=cmap,
@@ -4007,7 +4007,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(-30, 40, 10))
+                 ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ushi_decimate], 
