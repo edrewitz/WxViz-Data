@@ -602,9 +602,9 @@ for i in range(0, len(ds['step']), 1):
         
 print(f"GFS 0.25x0.25 Degree 850mb Temperature Europe Saved To: f:{target_folder_eu}")
 
-### DELETES MODEL RUNS THAT ARE OVER 24 HOURS OLD ###
+### DELETES MODEL RUNS THAT ARE OVER 12 HOURS OLD ###
 
-cutoff = runtime - timedelta(hours=24)
+cutoff = runtime - timedelta(hours=12)
 
 base_paths = [Path(f"Graphics/GFS/Temperature/850/Global/"),
               Path(f"Graphics/GFS/Temperature/850/North America/"),

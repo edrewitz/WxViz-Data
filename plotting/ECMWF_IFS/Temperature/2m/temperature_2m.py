@@ -3567,9 +3567,9 @@ for i in range(0, len(ds['step']), 1):
         
 print(f"ECMWF IFS 0.25x0.25 Degree 2m Temperature U.S. Hawaii Saved To: f:{target_folder_ushi}")
 
-### DELETES MODEL RUNS THAT ARE OVER 24 HOURS OLD ###
+### DELETES MODEL RUNS THAT ARE OVER 12 HOURS OLD ###
 
-cutoff = runtime - timedelta(hours=24)
+cutoff = runtime - timedelta(hours=12)
 
 base_paths = [Path(f"Graphics/ECMWF IFS/Temperature/2m/Global/"),
               Path(f"Graphics/ECMWF IFS/Temperature/2m/North America/"),

@@ -1229,9 +1229,9 @@ for i in range(0, len(ds['step']), 1):
         
 print(f"GFS 0.25x0.25 Degree 200mb Geopotential Height Asia Saved To: f:{target_folder_ausnz}")
 
-### DELETES MODEL RUNS THAT ARE OVER 24 HOURS OLD ###
+### DELETES MODEL RUNS THAT ARE OVER 12 HOURS OLD ###
 
-cutoff = runtime - timedelta(hours=24)
+cutoff = runtime - timedelta(hours=12)
 
 base_paths = [Path(f"Graphics/Maps/GFS/Dynamics/Geopotential Height/200/Global/"),
               Path(f"Graphics/Maps/GFS/Dynamics/Geopotential Height/200/North America/"),
