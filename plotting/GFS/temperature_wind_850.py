@@ -87,9 +87,9 @@ colors = ['indigo',
 
 cmap = LinearSegmentedColormap.from_list("temperature", colors)
 
-########################################################
+##################################################
 #### DOWNLOAD GFS 850 MB TEMPERATURE & WIND ######
-########################################################
+##################################################
 
 ### SOURCE: Amazon Web Services ###
 
