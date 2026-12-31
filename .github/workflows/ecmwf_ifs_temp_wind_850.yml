@@ -82,35 +82,32 @@ jobs:
 
           for i in 1 2 3 4 5 6 7 8; do
             echo "Push attempt $i of 8"
-            FETCH_DIR=$(mktemp -d)
-            CLEAN_DIR=$(mktemp -d)
+            WORK_DIR=$(mktemp -d)
+            cd "$WORK_DIR"
 
-            # 1. Fetch latest working tree from WxViz & capture current commit SHA for atomic lease check
-            cd "$FETCH_DIR"
-            git init -b main
-            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
-            if ! git fetch --depth=1 origin main; then
-              echo "git fetch failed on attempt $i, retrying..."
+            # 1. Blobless shallow clone (downloads commit/tree metadata only, 0 PNGs downloaded yet)
+            if ! git clone --depth=1 --filter=blob:none --no-checkout \
+              "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" .; then
+              echo "git clone failed on attempt $i, retrying..."
               cd /tmp
-              rm -rf "$FETCH_DIR" "$CLEAN_DIR" 2>/dev/null || true
+              rm -rf "$WORK_DIR" 2>/dev/null || true
               sleep $((RANDOM % 5 + 3))
               continue
             fi
-            EXPECTED_SHA=$(git rev-parse FETCH_HEAD)
-            git checkout -B main FETCH_HEAD
 
-            # 2. Copy ONLY working files (zero old .git packfiles) into $CLEAN_DIR
-            rsync -a --exclude='.git' "$FETCH_DIR/" "$CLEAN_DIR/"
+            # 2. Check out ONLY TARGET_FOLDER (downloads ONLY this variable's existing runs)
+            git sparse-checkout init --cone
+            git sparse-checkout set "$TARGET_FOLDER"
+            git checkout main
 
-            # 3. Merge new graphics WITHOUT deleting previous model runs
-            cd "$CLEAN_DIR"
+            # 3. Merge new graphics into TARGET_FOLDER
             mkdir -p "$TARGET_FOLDER"
             cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
 
-            # Strip any stray GRIB/NetCDF/IDX files anywhere in the repo
-            find . -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+            # Strip any stray GRIB/NetCDF/IDX files inside TARGET_FOLDER
+            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
 
-            # Keep ONLY the 2 most recent model run folders (MM DD YYYY/HH) inside TARGET_FOLDER
+            # 4. Keep ONLY the 2 most recent model run folders (MM DD YYYY/HH) inside TARGET_FOLDER
             python3 -c '
           import os, shutil
           from datetime import datetime
@@ -140,24 +137,24 @@ jobs:
                   dirs[:] = []
           '
 
-            # 4. Initialize a completely fresh single-commit .git
-            git init -b main
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git remote add origin "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}"
-            git add -A
-            git commit -m "Automated Weather Maps Update"
+            # 5. Stage and push ONLY TARGET_FOLDER (all other models stay intact on main)
+            git add -A "$TARGET_FOLDER"
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              rm -rf "$WORK_DIR" "$TMP_OUT"
+              exit 0
+            fi
 
-            GIT_SIZE_KB=$(du -sk .git | cut -f1)
-            echo "Clean .git size: $((GIT_SIZE_KB / 1024)) MB"
+            git commit -m "Automated Weather Maps Update (${TARGET_FOLDER})"
 
-            if git push --force-with-lease="refs/heads/main:${EXPECTED_SHA}" -u origin main; then
+            if git push origin main; then
               echo "Successfully pushed clean graphics to edrewitz/WxViz!"
+              rm -rf "$WORK_DIR" "$TMP_OUT"
               exit 0
             fi
 
             cd /tmp
-            rm -rf "$FETCH_DIR" "$CLEAN_DIR" 2>/dev/null || true
+            rm -rf "$WORK_DIR" 2>/dev/null || true
             sleep $((RANDOM % 5 + 2))
           done
 
