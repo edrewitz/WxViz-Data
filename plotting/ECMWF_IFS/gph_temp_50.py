@@ -152,7 +152,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-90, -20, 10))
+                 ticks=np.arange(-85, -20, 5))
     
 
     # Plot title
@@ -279,7 +279,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-90, -20, 10))
+                 ticks=np.arange(-85, -20, 5))
     
 
     # Plot title
