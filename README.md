@@ -20,3 +20,4 @@
 [![GFS - Geopotential Height \[850 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_gph_850.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_gph_850.yml)
 [![GFS - Geopotential Height \[500 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_gph_500.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_gph_500.yml)
 [![GFS - Geopotential Height \[200 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_gph_200.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_gph_200.yml)
+[![GFS - Temperature and Wind [850 MB]](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_temp_wind_850.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/gfs_temp_wind_850.yml)
