@@ -130,7 +130,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
-                   levels=np.arange(1800, 2300, 40), 
+                   levels=np.arange(1800, 2840, 40), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -257,7 +257,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
-                   levels=np.arange(1800, 2300, 40), 
+                   levels=np.arange(1800, 2840, 40), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
