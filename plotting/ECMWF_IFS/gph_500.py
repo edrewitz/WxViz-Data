@@ -1275,13 +1275,6 @@ for i in range(0, len(ds['step']), 1):
         zorder=10
     )
     
-    ax.add_feature(
-        cfeature.STATES.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -1320,7 +1313,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.9, 
+                 shrink=0.85, 
                  pad=0.01,
                  ticks=np.arange(480, 605, 5))
     
@@ -1409,13 +1402,6 @@ for i in range(0, len(ds['step']), 1):
         zorder=10
     )
     
-    ax.add_feature(
-        cfeature.STATES.with_scale('50m'),
-        edgecolor='black',
-        facecolor='none',
-        linewidth=0.75,
-        zorder=10
-    )
     
     # Add the oceans, land, states, lakes and Canadian provinces and color them light cyan
     ax.add_feature(cfeature.OCEAN, 
@@ -1454,7 +1440,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.9, 
+                 shrink=0.85, 
                  pad=0.01,
                  ticks=np.arange(480, 605, 5))
     
