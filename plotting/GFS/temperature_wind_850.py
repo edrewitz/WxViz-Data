@@ -101,8 +101,8 @@ cmap = LinearSegmentedColormap.from_list("temperature", colors)
 
 
 ds = gfs_0p25(variables=['temperature',
-                         'u-wind component',
-                         'v-wind component'],
+                         'u-component of wind',
+                         'v-component of wind'],
                 levels=[850],
                 source='aws',
                 clear_data=True,
