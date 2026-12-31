@@ -53,6 +53,7 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 
 ds = ecmwf_ifs(variables=['geopotential height',
                           'temperature'],
+              level_type='pressure',
               levels=[10],
               clear_data=True,
               source='ecmwf',
