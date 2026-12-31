@@ -141,7 +141,7 @@ for i in range(0, len(ds['step']), 1):
     # 50mb Temperature Filled Contours
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
-                   temperature[i, :, :]/10, 
+                   temperature[i, :, :], 
                    levels=np.arange(-90, -19, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -268,7 +268,7 @@ for i in range(0, len(ds['step']), 1):
     # 50mb Temperature Filled Contours
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
-                   temperature[i, :, :]/10, 
+                   temperature[i, :, :], 
                    levels=np.arange(-90, -19, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
