@@ -144,7 +144,7 @@ for i in range(0, len(ds['step']), 1):
                    temperature[i, :, :], 
                    levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.75,
                    cmap='seismic',
                    extend='both')
     
@@ -152,7 +152,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-85, -20, 5))
+                 ticks=np.arange(-85, -25, 5))
     
 
     # Plot title
@@ -271,7 +271,7 @@ for i in range(0, len(ds['step']), 1):
                    temperature[i, :, :], 
                    levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.75,
                    cmap='seismic',
                    extend='both')
     
@@ -279,7 +279,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-85, -20, 5))
+                 ticks=np.arange(-85, -25, 5))
     
 
     # Plot title
