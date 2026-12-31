@@ -142,7 +142,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    temperature[i, :, :]/10, 
-                   levels=np.arange(-20, -91, -1), 
+                   levels=np.arange(-90, -19, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='seismic',
@@ -152,7 +152,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-20, -100, -10))
+                 ticks=np.arange(-100, -10, 10))
     
 
     # Plot title
@@ -269,7 +269,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    temperature[i, :, :]/10, 
-                   levels=np.arange(-20, -91, -1), 
+                   levels=np.arange(-90, -19, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='seismic',
@@ -279,7 +279,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-20, -100, -10))
+                 ticks=np.arange(-100, -10, 10))
     
 
     # Plot title
