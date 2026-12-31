@@ -132,8 +132,8 @@ for i in range(0, len(ds['step']), 1):
                    geopotential_height[i, :, :]/10, 
                    levels=np.arange(1850, 2170, 20), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
-                   linewidths=0.75)
+                   colors='lime', 
+                   linewidths=1)
     
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
@@ -144,7 +144,7 @@ for i in range(0, len(ds['step']), 1):
                    temperature[i, :, :], 
                    levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.75,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -259,8 +259,8 @@ for i in range(0, len(ds['step']), 1):
                    geopotential_height[i, :, :]/10, 
                    levels=np.arange(1850, 2170, 20), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
-                   linewidths=0.75)
+                   colors='lime', 
+                   linewidths=1)
     
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
@@ -271,7 +271,7 @@ for i in range(0, len(ds['step']), 1):
                    temperature[i, :, :], 
                    levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.75,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
