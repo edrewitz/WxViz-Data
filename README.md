@@ -8,6 +8,7 @@
 [![ECMWF IFS - Geopotential Height \[500 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_500.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_500.yml)
 [![ECMWF IFS - Geopotential Height \[200 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_200.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_200.yml)
 [![ECMWF IFS - Temperature and Wind [850 MB]](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_temp_wind_850.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_temp_wind_850.yml)
+[![ECMWF IFS - Geopotential Height & Temperature \[50 MB\]](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_temp_50.yml/badge.svg)](https://github.com/edrewitz/WxViz-Data/actions/workflows/ecmwf_ifs_gph_temp_50.yml)
 
 ***ECMWF IFS ENSEMBLE***
 
