@@ -1258,7 +1258,7 @@ for i in range(0, len(ds['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.NorthPolarStereo())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, 180, 0, 90], ccrs.PlateCarree())
+    ax.set_extent([-180, 180, 20, 90], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -1320,7 +1320,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.5, 
+                 shrink=0.9, 
                  pad=0.01,
                  ticks=np.arange(480, 605, 5))
     
@@ -1392,7 +1392,7 @@ for i in range(0, len(ds['step']), 1):
     ax = fig.add_subplot(1,1,1, projection=ccrs.SouthPolarStereo())
     
     # Set our boundaries in a latlon format of [western_bound, eastern_bound, southern_bound, northern_bound] followed by our PlateCarree projection
-    ax.set_extent([-180, 180, -90, 0], ccrs.PlateCarree())
+    ax.set_extent([-180, 180, -90, -20], ccrs.PlateCarree())
     
     # Add our features to the map 
     # Add our coastlines
@@ -1454,7 +1454,7 @@ for i in range(0, len(ds['step']), 1):
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
-                 shrink=0.5, 
+                 shrink=0.9, 
                  pad=0.01,
                  ticks=np.arange(480, 605, 5))
     
