@@ -174,7 +174,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -328,7 +328,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -482,7 +482,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -628,7 +628,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -774,7 +774,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -920,7 +920,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -1065,7 +1065,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -1211,7 +1211,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -1365,7 +1365,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -1526,7 +1526,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
@@ -1685,7 +1685,7 @@ for i in range(0, len(ds['step']), 1):
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap='seismic',
-                   extend='both')
+                   extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
