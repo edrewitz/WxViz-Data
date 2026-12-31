@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# This shell script is the pipeline for ECMWF IFS 10 MB Geopotential Height & Temperature Python scripts for the WxViz Repository
+# This shell script is the pipeline for ECMWF IFS 50 MB Geopotential Height & Temperature Python scripts for the WxViz Repository
 # This script is written and maintained by Eric J. Drewitz
 
 # Exit immediately if a command exits with a non-zero status
@@ -10,7 +10,7 @@ set -euo pipefail
 unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_EXE _CE_M _CE_CONDA
 
 # Define environment name
-ENV_NAME="ecmwf_ifs_gph_temp_10"
+ENV_NAME="ecmwf_ifs_gph_temp_50"
 
 echo "========================================="
 echo "Setting up Micromamba & environment: $ENV_NAME"
@@ -51,4 +51,4 @@ cd "$REPO_ROOT"
 
 ### Running Python Scripts ###
 
-python -u plotting/ECMWF_IFS/gph_temp_10.py
+python -u plotting/ECMWF_IFS/gph_temp_50.py

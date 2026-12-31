@@ -53,8 +53,7 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 
 ds = ecmwf_ifs(variables=['geopotential height',
                           'temperature'],
-              level_type='pressure',
-              levels=[10],
+              levels=[50],
               clear_data=True,
               source='ecmwf',
               custom_directory=f"{repo_root}/ECMWF_IFS/GPH_T_10")
@@ -62,8 +61,8 @@ ds = ecmwf_ifs(variables=['geopotential height',
 runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### IMAGE PATHS ###
-target_folder_nh = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/10/Northern Hemisphere/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
-target_folder_sh = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/10/Southern Hemisphere/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_nh = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/50/Northern Hemisphere/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
+target_folder_sh = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/50/Southern Hemisphere/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 
 # Extract the current time in UTC
 now = datetime.now(UTC)
@@ -127,11 +126,11 @@ for i in range(0, len(ds['step']), 1):
                    color='navajowhite', 
                    zorder=1)
     
-    # 10mb Geopotential Height Contours
+    # 50mb Geopotential Height Contours
     c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
-                   levels=np.arange(2500, 3540, 40), 
+                   levels=np.arange(1800, 2300, 40), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -139,11 +138,11 @@ for i in range(0, len(ds['step']), 1):
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
     
-    # 10mb Temperature Filled Contours
+    # 50mb Temperature Filled Contours
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    temperature[i, :, :]/10, 
-                   levels=np.arange(-20, -81, -1), 
+                   levels=np.arange(-20, -91, -1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='seismic',
@@ -153,11 +152,11 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-20, -90, -10))
+                 ticks=np.arange(-20, -100, -10))
     
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT [DM] & TEMPERATURE [℃]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 50 MB GEOPOTENTIAL HEIGHT [DM] & TEMPERATURE [℃]", 
                    fontsize=7, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -205,7 +204,7 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Northern Hemisphere Saved To: f:{target_folder_nh}")
+print(f"ECMWF IFS 0.25x0.25 Degree 50mb Geopotential Height & Temperature Northern Hemisphere Saved To: f:{target_folder_nh}")
 
 #### SOUTHERN HEMISPHERE ####
 # Clears out old image files if they exist
@@ -254,11 +253,11 @@ for i in range(0, len(ds['step']), 1):
                    color='navajowhite', 
                    zorder=1)
     
-    # 10mb Geopotential Height Contours
+    # 50mb Geopotential Height Contours
     c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
-                   levels=np.arange(2500, 3540, 40), 
+                   levels=np.arange(1800, 2300, 40), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -266,11 +265,11 @@ for i in range(0, len(ds['step']), 1):
     # Contour labels
     ax.clabel(c, fontsize=6, inline=True)
     
-    # 10mb Temperature Filled Contours
+    # 50mb Temperature Filled Contours
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    temperature[i, :, :]/10, 
-                   levels=np.arange(-20, -81, -1), 
+                   levels=np.arange(-20, -91, -1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='seismic',
@@ -280,11 +279,11 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-20, -90, -10))
+                 ticks=np.arange(-20, -100, -10))
     
 
     # Plot title
-    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 500 MB GEOPOTENTIAL HEIGHT [DM] & TEMPERATURE [℃]", 
+    plt.title(f"ECMWF IFS 0.25x0.25 DEGREE 50 MB GEOPOTENTIAL HEIGHT [DM] & TEMPERATURE [℃]", 
                    fontsize=7, 
                    fontweight='bold',
                    bbox=dict(boxstyle='round', 
@@ -332,14 +331,14 @@ for i in range(0, len(ds['step']), 1):
     plt.close('all')
     gc.collect()
         
-print(f"ECMWF IFS 0.25x0.25 Degree 500mb Geopotential Height Southern Hemisphere Saved To: f:{target_folder_sh}")
+print(f"ECMWF IFS 0.25x0.25 Degree 50mb Geopotential Height & Temperature Southern Hemisphere Saved To: f:{target_folder_sh}")
 
 ### DELETES MODEL RUNS THAT ARE OVER 12 HOURS OLD ###
 
 cutoff = runtime - timedelta(hours=12)
 
-base_paths = [Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/10/Northern Hemisphere/"),
-              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/10/Southern Hemisphere/")]
+base_paths = [Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/50/Northern Hemisphere/"),
+              Path(f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Temperature/50/Southern Hemisphere/")]
 
 for base_path in base_paths:
     for date_dir in base_path.iterdir():
