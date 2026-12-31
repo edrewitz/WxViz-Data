@@ -140,7 +140,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -274,7 +274,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -408,7 +408,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -534,7 +534,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -660,7 +660,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -786,7 +786,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -912,7 +912,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -1038,7 +1038,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
@@ -1172,7 +1172,7 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
-                   cmap='jet',
+                   cmap='seismic',
                    extend='both')
     
     # Create our colorbar for our filled contours
