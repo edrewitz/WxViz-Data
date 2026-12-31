@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  ecmwf_ifs_gph_temp_50:
+  ecmwf_ifs_gph_temp_10:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout WxViz-Data repository
