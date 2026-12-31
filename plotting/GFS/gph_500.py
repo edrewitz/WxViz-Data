@@ -26,7 +26,10 @@ from datetime import(
 
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
-from wxdata import gfs_0p25
+from wxdata import(
+    gfs_0p25,
+    cyclic_point
+)
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
@@ -1234,6 +1237,9 @@ for i in range(0, len(ds['step']), 1):
     gc.collect()
         
 print(f"GFS 0.25x0.25 Degree 500mb Geopotential Height Australia New Zealand Saved To: f:{target_folder_ausnz}")
+
+geopotential_height, longitude = cyclic_point(ds,
+                                   'geopotential_height')
 
 #### NORTHERN HEMISPHERE ####
 # Clears out old image files if they exist
