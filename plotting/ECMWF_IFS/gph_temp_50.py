@@ -130,7 +130,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
-                   levels=np.arange(1800, 2840, 40), 
+                   levels=np.arange(1850, 2170, 20), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -142,7 +142,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    temperature[i, :, :], 
-                   levels=np.arange(-90, -19, 1), 
+                   levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='seismic',
@@ -152,7 +152,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-100, -10, 10))
+                 ticks=np.arange(-90, -20, 10))
     
 
     # Plot title
@@ -257,7 +257,7 @@ for i in range(0, len(ds['step']), 1):
     c = ax.contour(longitude, 
                    ds['latitude'], 
                    geopotential_height[i, :, :]/10, 
-                   levels=np.arange(1800, 2840, 40), 
+                   levels=np.arange(1850, 2170, 20), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
                    linewidths=0.75)
@@ -269,7 +269,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(longitude, 
                    ds['latitude'], 
                    temperature[i, :, :], 
-                   levels=np.arange(-90, -19, 1), 
+                   levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
                    cmap='seismic',
@@ -279,7 +279,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.85, 
                  pad=0.01,
-                 ticks=np.arange(-100, -10, 10))
+                 ticks=np.arange(-90, -20, 10))
     
 
     # Plot title
