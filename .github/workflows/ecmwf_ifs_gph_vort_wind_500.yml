@@ -1,0 +1,171 @@
+# European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - Geopotential Height + Vorticity + Wind
+name: ECMWF IFS - Geopotential Height & Vorticity & Wind [500 MB]
+
+on:
+  workflow_dispatch:
+
+# Allows other workflows to run concurrently while preventing duplicate runs of this workflow
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ecmwf_ifs_gph_vort_wind_500:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout WxViz-Data repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: false
+          python-version: '3.13'
+
+      - name: Link Miniconda to home directory
+        run: |
+          if [ ! -d "$HOME/miniconda3" ] && [ -n "${CONDA:-}" ]; then
+            ln -s "$CONDA" "$HOME/miniconda3"
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@github.com"
+
+      - name: Run ECMWF IFS Geopotential Height Pipeline Shell Script
+        shell: bash -l {0}
+        run: |
+          set -e
+          sed -i 's/\r$//' scripts/ECMWF_IFS/ecmwf_ifs_gph_vort_wind_500.sh
+          source scripts/ECMWF_IFS/ecmwf_ifs_gph_vort_wind_500.sh
+
+      - name: Push ONLY ECMWF IFS 500mb graphics to WxViz (2-Run Window, Zero History Bloat)
+        env:
+          GH_TOKEN: ${{ secrets.WXVIZ_PUSH_TOKEN }}
+        run: |
+          set -e
+          export TARGET_FOLDER="Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Vorticity & Wind/500"
+          GH_HOST="github.com"
+          REPO_PATH="edrewitz/WxViz.git"
+
+          if [ ! -d "$TARGET_FOLDER" ]; then
+            echo "Error: $TARGET_FOLDER does not exist"
+            exit 1
+          fi
+
+          find "$TARGET_FOLDER" -type d -empty -delete
+
+          if [ -z "$(ls -A "$TARGET_FOLDER" 2>/dev/null)" ]; then
+            echo "No graphics generated in $TARGET_FOLDER, skipping push."
+            exit 0
+          fi
+
+          # Disable background GC and filesystem monitors globally before any git commands
+          git config --global gc.auto 0
+          git config --global maintenance.auto false
+          git config --global core.fsmonitor false
+
+          # Skip Ubuntu needrestart service scan to save ~20-30 seconds
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -qq pngquant
+
+          # Back up and compress ONLY the newly generated graphics ONCE before the retry loop
+          TMP_OUT=$(mktemp -d)
+          cp -a "$TARGET_FOLDER/." "$TMP_OUT/"
+          find "$TMP_OUT" -type f -name "*.png" -exec pngquant --skip-if-larger --force --ext .png --quality=65-85 {} + || true
+
+          for i in 1 2 3 4 5 6 7 8; do
+            echo "Push attempt $i of 8"
+            WORK_DIR=$(mktemp -d)
+            cd "$WORK_DIR"
+
+            # 1. Blobless shallow clone (downloads commit/tree metadata only, 0 PNGs downloaded yet)
+            if ! git clone --depth=1 --filter=blob:none --no-checkout \
+              "https://x-access-token:${GH_TOKEN}@${GH_HOST}/${REPO_PATH}" .; then
+              echo "git clone failed on attempt $i, retrying..."
+              cd /tmp
+              rm -rf "$WORK_DIR" 2>/dev/null || true
+              sleep $((RANDOM % 5 + 3))
+              continue
+            fi
+
+            # Capture exact remote HEAD SHA for atomic lease verification
+            EXPECTED_SHA=$(git rev-parse HEAD)
+
+            # 2. Sparse-checkout ONLY TARGET_FOLDER (all other models stay in index as tree pointers)
+            git sparse-checkout init --cone
+            git sparse-checkout set "$TARGET_FOLDER"
+            git checkout main
+
+            # 3. Merge new graphics into TARGET_FOLDER
+            mkdir -p "$TARGET_FOLDER"
+            cp -a "$TMP_OUT/." "$TARGET_FOLDER/"
+
+            # Strip any stray GRIB/NetCDF/IDX files inside TARGET_FOLDER
+            find "$TARGET_FOLDER" -type f \( -name "*.grib" -o -name "*.grib2" -o -name "*.nc" -o -name "*.idx" \) -delete
+
+            # 4. Keep ONLY the 2 most recent model run folders (MM DD YYYY/HH) inside TARGET_FOLDER
+            python3 -c '
+          import os, shutil
+          from datetime import datetime
+
+          target = os.environ["TARGET_FOLDER"]
+          for root, dirs, files in os.walk(target, topdown=True):
+              runs = []
+              for d in list(dirs):
+                  full_date = os.path.join(root, d)
+                  try:
+                      dt_day = datetime.strptime(d, "%m %d %Y")
+                      for hr in os.listdir(full_date):
+                          full_hr = os.path.join(full_date, hr)
+                          if os.path.isdir(full_hr) and hr.isdigit():
+                              dt_run = dt_day.replace(hour=int(hr))
+                              runs.append((dt_run, full_hr))
+                  except ValueError:
+                      continue
+              if runs:
+                  runs.sort(key=lambda x: x[0], reverse=True)
+                  for _, old_run in runs[2:]:
+                      shutil.rmtree(old_run, ignore_errors=True)
+                  for d in list(dirs):
+                      full_date = os.path.join(root, d)
+                      if os.path.isdir(full_date) and not os.listdir(full_date):
+                          os.rmdir(full_date)
+                  dirs[:] = []
+          '
+
+            # 5. Stage ONLY TARGET_FOLDER (preserves all other sparse-excluded folders in index)
+            git add -A "$TARGET_FOLDER"
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              cd /tmp
+              rm -rf "$WORK_DIR" "$TMP_OUT" 2>/dev/null || true
+              exit 0
+            fi
+
+            # 6. Create an orphan commit from the current index (drops parent history, keeps full repo tree)
+            git checkout --orphan clean-main
+            git commit -m "Automated Weather Maps Update (${TARGET_FOLDER})"
+
+            # 7. Atomically replace main ONLY if no other workflow pushed in the meantime
+            if git push --force-with-lease="refs/heads/main:${EXPECTED_SHA}" origin clean-main:main; then
+              echo "Successfully pushed clean single-commit graphics to edrewitz/WxViz!"
+              cd /tmp
+              rm -rf "$WORK_DIR" "$TMP_OUT" 2>/dev/null || true
+              exit 0
+            fi
+
+            echo "Concurrent push detected or push failed on attempt $i, retrying..."
+            cd /tmp
+            rm -rf "$WORK_DIR" 2>/dev/null || true
+            sleep $((RANDOM % 5 + 2))
+          done
+
+          echo "Failed to push after 8 attempts"
+          exit 1

@@ -1,5 +1,5 @@
 # European Centre for Medium-Range Weather Forecasts (ECMWF) IFS Pipeline Workflow - Temperature and Wind
-name: ECMWF IFS - Temperature and Wind [850 MB]
+name: ECMWF IFS - Temperature & Wind [850 MB]
 
 on:
   workflow_dispatch:
