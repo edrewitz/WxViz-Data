@@ -213,7 +213,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -225,7 +225,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -366,7 +366,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -378,7 +378,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -519,7 +519,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -531,7 +531,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -664,7 +664,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -676,7 +676,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -809,7 +809,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -821,7 +821,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -954,7 +954,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -966,7 +966,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -1099,7 +1099,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1111,7 +1111,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -1244,7 +1244,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1256,7 +1256,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -1389,7 +1389,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1401,7 +1401,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -1564,7 +1564,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1576,7 +1576,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -1725,7 +1725,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1737,7 +1737,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -1886,7 +1886,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1898,7 +1898,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -2047,7 +2047,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2059,7 +2059,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -2208,7 +2208,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2220,7 +2220,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -2368,7 +2368,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2380,7 +2380,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -2529,7 +2529,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2541,7 +2541,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -2690,7 +2690,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2702,7 +2702,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -2851,7 +2851,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2863,7 +2863,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3012,7 +3012,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3024,7 +3024,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3173,7 +3173,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3185,7 +3185,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3334,7 +3334,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3346,7 +3346,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3495,7 +3495,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3507,7 +3507,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3656,7 +3656,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3668,7 +3668,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3817,7 +3817,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3829,7 +3829,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
@@ -3978,7 +3978,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3990,7 +3990,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['air_temperature'][i, :, :], 
+                   ds['temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.25,
