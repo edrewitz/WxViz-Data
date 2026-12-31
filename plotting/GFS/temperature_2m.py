@@ -147,7 +147,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['2m_temperature'][i, :, :], 
                    levels=np.arange(-30, 121, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -281,7 +281,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['2m_temperature'][i, :, :], 
                    levels=np.arange(-30, 121, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -415,7 +415,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['2m_temperature'][i, :, :], 
                    levels=np.arange(-30, 121, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -541,7 +541,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['2m_temperature'][i, :, :], 
                    levels=np.arange(-30, 121, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     

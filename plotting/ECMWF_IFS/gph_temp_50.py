@@ -144,7 +144,7 @@ for i in range(0, len(ds['step']), 1):
                    temperature[i, :, :], 
                    levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.35,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -271,7 +271,7 @@ for i in range(0, len(ds['step']), 1):
                    temperature[i, :, :], 
                    levels=np.arange(-85, -25, 5), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.35,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     

@@ -138,7 +138,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -270,7 +270,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -404,7 +404,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -530,7 +530,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -656,7 +656,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -782,7 +782,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -908,7 +908,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -1034,7 +1034,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     
@@ -1168,7 +1168,7 @@ for i in range(0, len(ds['step']), 1):
                    (ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(115, 174, 4), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap='seismic',
                    extend='both')
     

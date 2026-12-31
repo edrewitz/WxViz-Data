@@ -232,7 +232,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -385,7 +385,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -538,7 +538,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -683,7 +683,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -828,7 +828,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -973,7 +973,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -1118,7 +1118,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -1263,7 +1263,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -1408,7 +1408,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -1583,7 +1583,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -1744,7 +1744,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -1905,7 +1905,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -2066,7 +2066,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -2227,7 +2227,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -2387,7 +2387,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -2548,7 +2548,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -2709,7 +2709,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -2870,7 +2870,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3031,7 +3031,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3192,7 +3192,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3353,7 +3353,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3514,7 +3514,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3675,7 +3675,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3836,7 +3836,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
@@ -3997,7 +3997,7 @@ for i in range(0, len(ds['step']), 1):
                    ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
-                   alpha=0.25,
+                   alpha=0.5,
                    cmap=cmap,
                    extend='both')
     
