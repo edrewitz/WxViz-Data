@@ -191,11 +191,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"ecmwf_ifs_gph_temp_50_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"ecmwf_ifs_gph_temp_50_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"ecmwf_ifs_gph_temp_50_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_nh}/{filename}", bbox_inches='tight')
@@ -318,11 +318,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"ecmwf_ifs_gph_temp_50_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"ecmwf_ifs_gph_temp_50_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"ecmwf_ifs_gph_500_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"ecmwf_ifs_gph_temp_50_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_sh}/{filename}", bbox_inches='tight')
