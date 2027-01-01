@@ -94,28 +94,28 @@ runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### SUBSET DATASET BY REGION ###
 na_ds = ds.sel(longitude=slice(-180, -40, 1),
-               latitude=slice(20, 50, 1))
+               latitude=slice(50, 20, 1))
 
 conus_ds = ds.sel(longitude=slice(-130, -65, 1),
-                  latitude=slice(20, 50, 1))
+                  latitude=slice(50, 20, 1))
 
 eu_ds = ds.sel(longitude=slice(-20, 50, 1),
-               latitude=slice(30, 75, 1))
+               latitude=slice(75, 30, 1))
 
 sa_ds = ds.sel(longitude=slice(-88, -30, 1),
-               latitude=slice(-67, 15, 1))
+               latitude=slice(15, -67, 1))
 
 af_ds = ds.sel(longitude=slice(-20, 57, 1),
-               latitude=slice(-37, 40, 1))
+               latitude=slice(40, -37, 1))
 
 me_ds = ds.sel(longitude=slice(25, 80, 1),
-               latitude=slice(10, 45, 1))
+               latitude=slice(45, 10, 1))
 
 as_ds = ds.sel(longitude=slice(53, 180, 1),
-               latitude=slice(-10, 85, 1))
+               latitude=slice(85, -10, 1))
 
 ausnz_ds = ds.sel(longitude=slice(110, 180, 1),
-               latitude=slice(-50, -10, 1))
+               latitude=slice(-10, -50, 1))
 
 ### IMAGE PATHS ###
 target_folder_global = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Vorticity & Wind/500/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
