@@ -81,6 +81,10 @@ ds = gfs_0p25(variables=['geopotential height',
               source='aws',
               custom_directory=f"{repo_root}/GFS/GPH_VORT_WIND_500")
 
+# CONVERT FROM M/S TO KTS
+ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
+ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
+
 runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### IMAGE PATHS ###

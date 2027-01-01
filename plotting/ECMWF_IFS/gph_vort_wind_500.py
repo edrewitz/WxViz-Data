@@ -79,7 +79,18 @@ ds = ecmwf_ifs(variables=['geopotential height',
               levels=[500],
               clear_data=True,
               source='ecmwf',
-              custom_directory=f"{repo_root}/ECMWF_IFS/GPH_VORT_WIND_500")
+              custom_directory=f"{repo_root}/ECMWF_IFS/GPH_VORT_500")
+
+wind = ecmwf_ifs(variables=['u-wind component',
+                          'v-wind component'],
+              levels=[500],
+              clear_data=True,
+              source='ecmwf',
+              custom_directory=f"{repo_root}/ECMWF_IFS/WIND_500")
+
+# CONVERT FROM M/S TO KTS
+ds['u_wind_component'] = wind['u_wind_component'] * 1.94384
+ds['v_wind_component'] = wind['v_wind_component'] * 1.94384
 
 runtime = pd.to_datetime(ds['valid_time'].values)
 
