@@ -40,8 +40,6 @@ af_decimate = 30
 me_decimate = 20
 as_decimate = 50
 ausnz_decimate = 20
-nh_decimate = 60
-sh_decimate = 60
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
