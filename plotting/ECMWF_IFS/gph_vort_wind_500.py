@@ -73,9 +73,7 @@ cmap = LinearSegmentedColormap.from_list("relative vorticity",
 
 
 ds = ecmwf_ifs(variables=['geopotential height',
-                          'relative vorticity',
-                          'u-wind component',
-                          'v-wind component'],
+                          'relative vorticity'],
               levels=[500],
               clear_data=True,
               source='ecmwf',
