@@ -211,6 +211,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -364,6 +365,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -520,6 +522,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -668,6 +671,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -816,6 +820,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=1, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -964,6 +969,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=0.875, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -1110,7 +1116,8 @@ for i in range(0, len(ds['step']), 1):
     # Create our colorbar for our filled contours
     cbar = fig.colorbar(cs, 
                  shrink=0.55, 
-                 pad=0.01,             
+                 pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),             
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -1259,6 +1266,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
@@ -1415,6 +1423,7 @@ for i in range(0, len(ds['step']), 1):
     cbar = fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
+                 ticks=np.arange(0.0001, 0.0006, 0.0001),
                  format=formatter)
     
     offset_text = cbar.ax.yaxis.get_offset_text()
