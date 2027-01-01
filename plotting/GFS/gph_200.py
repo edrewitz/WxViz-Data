@@ -52,6 +52,31 @@ ds = gfs_0p25(variables=['geopotential height'],
               source='aws',
               custom_directory=f"{repo_root}/GFS/GPH_200")
 
+### SUBSET DATASET BY REGION ###
+na_ds = ds.sel(longitude=slice(-180, -40, 1),
+               latitude=slice(50, 20, 1))
+
+conus_ds = ds.sel(longitude=slice(-130, -65, 1),
+                  latitude=slice(50, 20, 1))
+
+eu_ds = ds.sel(longitude=slice(-20, 50, 1),
+               latitude=slice(75, 30, 1))
+
+sa_ds = ds.sel(longitude=slice(-88, -30, 1),
+               latitude=slice(15, -67, 1))
+
+af_ds = ds.sel(longitude=slice(-20, 57, 1),
+               latitude=slice(40, -37, 1))
+
+me_ds = ds.sel(longitude=slice(25, 80, 1),
+               latitude=slice(45, 10, 1))
+
+as_ds = ds.sel(longitude=slice(53, 180, 1),
+               latitude=slice(85, -10, 1))
+
+ausnz_ds = ds.sel(longitude=slice(110, 180, 1),
+               latitude=slice(-10, -50, 1))
+
 runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### IMAGE PATHS ###

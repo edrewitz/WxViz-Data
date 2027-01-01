@@ -58,6 +58,13 @@ ds = ecmwf_ifs(variables=['geopotential height',
               source='ecmwf',
               custom_directory=f"{repo_root}/ECMWF_IFS/GPH_T_10")
 
+### SUBSET DATASET BY REGION ###
+nh_ds = ds.sel(longitude=slice(-180, 180, 1),
+               latitude=slice(90, 0, 1))
+
+sh_ds = ds.sel(longitude=slice(-180, 180, 1),
+               latitude=slice(0, -90, 1))
+
 runtime = pd.to_datetime(ds['valid_time'].values)
 
 ### IMAGE PATHS ###
@@ -73,10 +80,16 @@ os.makedirs(target_folder_sh, exist_ok=True)
 
 ### RESOLVES THE 180 DEGREE MERIDIAN FOR HEMISPHERIC PLOTS ###
 
-geopotential_height, longitude = cyclic_point(ds,
+nh_geopotential_height, nh_longitude = cyclic_point(nh_ds,
                                    'geopotential_height')
 
-temperature, longitude = cyclic_point(ds,
+nh_temperature, nh_longitude = cyclic_point(nh_ds,
+                                   'air_temperature')
+
+sh_geopotential_height, sh_longitude = cyclic_point(sh_ds,
+                                   'geopotential_height')
+
+sh_temperature, sh_longitude = cyclic_point(sh_ds,
                                    'air_temperature')
 
 #### NORTHERN HEMISPHERE ####
@@ -127,9 +140,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 10mb Geopotential Height Contours
-    c = ax.contour(longitude, 
-                   ds['latitude'], 
-                   geopotential_height[i, :, :]/10, 
+    c = ax.contour(nh_longitude, 
+                   nh_ds['latitude'], 
+                   nh_geopotential_height[i, :, :]/10, 
                    levels=np.arange(2700, 3210, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -139,9 +152,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 10mb Temperature Filled Contours
-    cs = ax.contourf(longitude, 
-                   ds['latitude'], 
-                   temperature[i, :, :], 
+    cs = ax.contourf(nh_longitude, 
+                   nh_ds['latitude'], 
+                   nh_temperature[i, :, :], 
                    levels=np.arange(-80, -15, 5), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -254,9 +267,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 10mb Geopotential Height Contours
-    c = ax.contour(longitude, 
-                   ds['latitude'], 
-                   geopotential_height[i, :, :]/10, 
+    c = ax.contour(sh_longitude, 
+                   sh_ds['latitude'], 
+                   sh_geopotential_height[i, :, :]/10, 
                    levels=np.arange(2700, 3210, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -266,9 +279,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 10mb Temperature Filled Contours
-    cs = ax.contourf(longitude, 
-                   ds['latitude'], 
-                   temperature[i, :, :], 
+    cs = ax.contourf(sh_longitude, 
+                   sh_ds['latitude'], 
+                   sh_temperature[i, :, :], 
                    levels=np.arange(-80, -15, 5), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
