@@ -157,16 +157,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
+    cu540 = ax.contour(ds['longitude'], 
                    ds['latitude'], 
                    (ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(ds['longitude'], 
+                   ds['latitude'], 
+                   (ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(ds['longitude'], 
+                   ds['latitude'], 
+                   (ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(ds['longitude'], 
@@ -291,16 +310,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(na_ds['longitude'], 
+    cu540 = ax.contour(na_ds['longitude'], 
                    na_ds['latitude'], 
                    (na_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(na_ds['longitude'], 
+                   na_ds['latitude'], 
+                   (na_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(na_ds['longitude'], 
+                   na_ds['latitude'], 
+                   (na_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(na_ds['longitude'], 
@@ -425,16 +463,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(conus_ds['longitude'], 
+    cu540 = ax.contour(conus_ds['longitude'], 
                    conus_ds['latitude'], 
                    (conus_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(conus_ds['longitude'], 
+                   conus_ds['latitude'], 
+                   (conus_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(conus_ds['longitude'], 
+                   conus_ds['latitude'], 
+                   (conus_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(conus_ds['longitude'], 
@@ -551,16 +608,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(eu_ds['longitude'], 
+    cu540 = ax.contour(eu_ds['longitude'], 
                    eu_ds['latitude'], 
                    (eu_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(eu_ds['longitude'], 
+                   eu_ds['latitude'], 
+                   (eu_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(eu_ds['longitude'], 
+                   eu_ds['latitude'], 
+                   (eu_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(eu_ds['longitude'], 
@@ -677,16 +753,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(sa_ds['longitude'], 
+    cu540 = ax.contour(sa_ds['longitude'], 
                    sa_ds['latitude'], 
                    (sa_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(sa_ds['longitude'], 
+                   sa_ds['latitude'], 
+                   (sa_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(sa_ds['longitude'], 
+                   sa_ds['latitude'], 
+                   (sa_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(sa_ds['longitude'], 
@@ -803,16 +898,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(af_ds['longitude'], 
+    cu540 = ax.contour(af_ds['longitude'], 
                    af_ds['latitude'], 
                    (af_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(af_ds['longitude'], 
+                   af_ds['latitude'], 
+                   (af_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(af_ds['longitude'], 
+                   af_ds['latitude'], 
+                   (af_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(af_ds['longitude'], 
@@ -929,16 +1043,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(me_ds['longitude'], 
+    cu540 = ax.contour(me_ds['longitude'], 
                    me_ds['latitude'], 
                    (me_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(me_ds['longitude'], 
+                   me_ds['latitude'], 
+                   (me_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(me_ds['longitude'], 
+                   me_ds['latitude'], 
+                   (me_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(me_ds['longitude'], 
@@ -1055,16 +1188,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(as_ds['longitude'], 
+    cu540 = ax.contour(as_ds['longitude'], 
                    as_ds['latitude'], 
                    (as_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(as_ds['longitude'], 
+                   as_ds['latitude'], 
+                   (as_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(as_ds['longitude'], 
+                   as_ds['latitude'], 
+                   (as_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(as_ds['longitude'], 
@@ -1189,16 +1341,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ausnz_ds['longitude'], 
+    cu540 = ax.contour(ausnz_ds['longitude'], 
                    ausnz_ds['latitude'], 
                    (ausnz_ds['geopotential_height'][i, :, :])/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(ausnz_ds['longitude'], 
+                   ausnz_ds['latitude'], 
+                   (ausnz_ds['geopotential_height'][i, :, :])/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(ausnz_ds['longitude'], 
+                   ausnz_ds['latitude'], 
+                   (ausnz_ds['geopotential_height'][i, :, :])/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(ausnz_ds['longitude'], 
@@ -1324,16 +1495,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(nh_longitude, 
+    cu540 = ax.contour(nh_longitude, 
                    nh_ds['latitude'], 
                    nh_geopotential_height[i, :, :]/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(nh_longitude, 
+                   nh_ds['latitude'], 
+                   nh_geopotential_height[i, :, :]/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(nh_longitude, 
+                   nh_ds['latitude'], 
+                   nh_geopotential_height[i, :, :]/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(nh_longitude, 
@@ -1451,16 +1641,35 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(sh_longitude, 
+    cu540 = ax.contour(sh_longitude, 
                    sh_ds['latitude'], 
                    sh_geopotential_height[i, :, :]/10, 
-                   levels=np.arange(480, 604, 4), 
+                   levels=np.arange(480, 540, 4), 
                    transform=ccrs.PlateCarree(), 
-                   colors='black', 
+                   colors='black',
+                   linestyles='--', 
+                   linewidths=0.75)
+    
+    c540 = ax.contour(sh_longitude, 
+                   sh_ds['latitude'], 
+                   sh_geopotential_height[i, :, :]/10, 
+                   levels=[540], 
+                   transform=ccrs.PlateCarree(), 
+                   colors='darkgoldenrod',
+                   linewidths=1.5)
+    
+    ca540 = ax.contour(sh_longitude, 
+                   sh_ds['latitude'], 
+                   sh_geopotential_height[i, :, :]/10, 
+                   levels=np.arange(544, 604, 4), 
+                   transform=ccrs.PlateCarree(), 
+                   colors='black',
                    linewidths=0.75)
     
     # Contour labels
-    ax.clabel(c, fontsize=6, inline=True)
+    ax.clabel(cu540, fontsize=6, inline=True)
+    ax.clabel(c540, fontsize=6, inline=True)
+    ax.clabel(ca540, fontsize=6, inline=True)
     
     # 500mb Geopotential Height Filled Contours
     cs = ax.contourf(sh_longitude, 
