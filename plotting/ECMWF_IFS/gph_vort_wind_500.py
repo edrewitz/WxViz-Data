@@ -668,8 +668,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
+    u = eu_ds['u_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
+    v = eu_ds['v_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
