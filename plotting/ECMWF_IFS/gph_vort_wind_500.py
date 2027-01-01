@@ -16,6 +16,7 @@ import cartopy.feature as cfeature
 import numpy as np
 import pandas as pd
 import metpy.plots as mpplots
+import matplotlib.ticker as ticker
 import gc
 import shutil
 
@@ -29,6 +30,11 @@ from matplotlib.colors import LinearSegmentedColormap
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
 from wxdata import ecmwf_ifs
+
+### COLORBAR FORMATTING ###
+formatter = ticker.ScalarFormatter(useMathText=True)
+formatter.set_scientific(True)
+formatter.set_powerlimits((-5, -5))  
 
 #### DECIMATION FOR WIND BARB SPACING ####
 global_decimate = 100
@@ -205,7 +211,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ds['longitude'][::global_decimate], 
@@ -358,7 +364,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(na_ds['longitude'][::na_decimate], 
@@ -511,7 +517,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(conus_ds['longitude'][::conus_decimate], 
@@ -656,7 +662,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(eu_ds['longitude'][::eu_decimate], 
@@ -801,7 +807,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=1, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(sa_ds['longitude'][::sa_decimate], 
@@ -946,7 +952,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.875, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(af_ds['longitude'][::af_decimate], 
@@ -1090,7 +1096,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,             
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(me_ds['longitude'][::me_decimate], 
@@ -1235,7 +1241,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(as_ds['longitude'][::as_decimate], 
@@ -1378,7 +1384,7 @@ for i in range(0, len(ds['step']), 1):
     cs = ax.contourf(ausnz_ds['longitude'], 
                    ausnz_ds['latitude'], 
                    ausnz_ds['relative_vorticity'][i, :, :], 
-                   levels=np.arange(0.00001, (0.0005 + 0.000001), 0.000001), 
+                   levels=np.arange(0.0001, (0.0005 + 0.00001), 0.00001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
                    cmap=cmap,
@@ -1388,7 +1394,7 @@ for i in range(0, len(ds['step']), 1):
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 format='%.1e')
+                 format=formatter)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ausnz_ds['longitude'][::ausnz_decimate], 
