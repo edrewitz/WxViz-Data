@@ -63,7 +63,7 @@ cmap = LinearSegmentedColormap.from_list("absolute vorticity",
 #### DOWNLOAD GFS 500 MB GEOPOTENTIAL HEIGHT VORTICITY AND WIND ####
 ####################################################################
 
-### SOURCE: Ama ###
+### SOURCE: Amazon Web Services ###
 
 # Ingest our data (Default Settings in WxData GFS Client)
 # Western Bound = -180 (180°W)
