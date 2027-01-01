@@ -92,6 +92,31 @@ ds['v_wind_component'] = wind['v_wind_component'] * 1.94384
 
 runtime = pd.to_datetime(ds['valid_time'].values)
 
+### SUBSET DATASET BY REGION ###
+na_ds = ds.sel(longitude=slice(-180, -40, 1),
+               latitude=slice(20, 50, 1))
+
+conus_ds = ds.sel(longitude=slice(-130, -65, 1),
+                  latitude=slice(20, 50, 1))
+
+eu_ds = ds.sel(longitude=slice(-20, 50, 1),
+               latitude=slice(30, 75, 1))
+
+sa_ds = ds.sel(longitude=slice(-88, -30, 1),
+               latitude=slice(-67, 15, 1))
+
+af_ds = ds.sel(longitude=slice(-20, 57, 1),
+               latitude=slice(-37, 40, 1))
+
+me_ds = ds.sel(longitude=slice(25, 80, 1),
+               latitude=slice(10, 45, 1))
+
+as_ds = ds.sel(longitude=slice(53, 180, 1),
+               latitude=slice(-10, 85, 1))
+
+ausnz_ds = ds.sel(longitude=slice(110, 180, 1),
+               latitude=slice(-50, -10, 1))
+
 ### IMAGE PATHS ###
 target_folder_global = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Vorticity & Wind/500/Global/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
 target_folder_na = os.path.join(repo_root, f"Graphics/Maps/ECMWF IFS/Dynamics/Geopotential Height & Vorticity & Wind/500/North America/{runtime.strftime('%m %d %Y')}/{runtime.strftime('%H')}")
@@ -308,9 +333,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(na_ds['longitude'], 
+                   na_ds['latitude'], 
+                   (na_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -320,9 +345,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(na_ds['longitude'], 
+                   na_ds['latitude'], 
+                   na_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -336,8 +361,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::na_decimate], 
-                                      ds['latitude'][::na_decimate])
+    plot_lon, plot_lat = np.meshgrid(na_ds['longitude'][::na_decimate], 
+                                      na_ds['latitude'][::na_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -345,8 +370,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
+    u = na_ds['u_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
+    v = na_ds['v_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -461,9 +486,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(conus_ds['longitude'], 
+                   conus_ds['latitude'], 
+                   (conus_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -473,9 +498,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(conus_ds['longitude'], 
+                   conus_ds['latitude'], 
+                   conus_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -489,8 +514,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::conus_decimate], 
-                                      ds['latitude'][::conus_decimate])
+    plot_lon, plot_lat = np.meshgrid(conus_ds['longitude'][::conus_decimate], 
+                                      conus_ds['latitude'][::conus_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -498,8 +523,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
+    u = conus_ds['u_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
+    v = conus_ds['v_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -606,9 +631,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(eu_ds['longitude'], 
+                   eu_ds['latitude'], 
+                   (eu_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -618,9 +643,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(eu_ds['longitude'], 
+                   eu_ds['latitude'], 
+                   eu_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -634,8 +659,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::eu_decimate], 
-                                      ds['latitude'][::eu_decimate])
+    plot_lon, plot_lat = np.meshgrid(eu_ds['longitude'][::eu_decimate], 
+                                      eu_ds['latitude'][::eu_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -751,9 +776,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(sa_ds['longitude'], 
+                   sa_ds['latitude'], 
+                   (sa_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -763,9 +788,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(sa_ds['longitude'], 
+                   sa_ds['latitude'], 
+                   sa_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -779,8 +804,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::sa_decimate], 
-                                      ds['latitude'][::sa_decimate])
+    plot_lon, plot_lat = np.meshgrid(sa_ds['longitude'][::sa_decimate], 
+                                      sa_ds['latitude'][::sa_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -788,8 +813,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
+    u = sa_ds['u_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
+    v = sa_ds['v_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -896,9 +921,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(af_ds['longitude'], 
+                   af_ds['latitude'], 
+                   (af_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -908,9 +933,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(af_ds['longitude'], 
+                   af_ds['latitude'], 
+                   af_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -924,8 +949,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::af_decimate], 
-                                      ds['latitude'][::af_decimate])
+    plot_lon, plot_lat = np.meshgrid(af_ds['longitude'][::af_decimate], 
+                                      af_ds['latitude'][::af_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -933,8 +958,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
+    u = af_ds['u_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
+    v = af_ds['v_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1040,9 +1065,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(me_ds['longitude'], 
+                   me_ds['latitude'], 
+                   (me_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1052,9 +1077,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(me_ds['longitude'], 
+                   me_ds['latitude'], 
+                   me_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1068,8 +1093,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::me_decimate], 
-                                      ds['latitude'][::me_decimate])
+    plot_lon, plot_lat = np.meshgrid(me_ds['longitude'][::me_decimate], 
+                                      me_ds['latitude'][::me_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1077,8 +1102,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
+    u = me_ds['u_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
+    v = me_ds['v_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1185,9 +1210,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(as_ds['longitude'], 
+                   as_ds['latitude'], 
+                   (as_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1197,9 +1222,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(as_ds['longitude'], 
+                   as_ds['latitude'], 
+                   as_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1213,8 +1238,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::as_decimate], 
-                                      ds['latitude'][::as_decimate])
+    plot_lon, plot_lat = np.meshgrid(as_ds['longitude'][::as_decimate], 
+                                      as_ds['latitude'][::as_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1222,8 +1247,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
+    u = as_ds['u_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
+    v = as_ds['v_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1338,9 +1363,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 500mb Geopotential Height Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   (ds['geopotential_height'][i, :, :])/10, 
+    c = ax.contour(ausnz_ds['longitude'], 
+                   ausnz_ds['latitude'], 
+                   (ausnz_ds['geopotential_height'][i, :, :])/10, 
                    levels=np.arange(480, 604, 4), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1350,9 +1375,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 500mb Vorticity Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['relative_vorticity'][i, :, :], 
+    cs = ax.contourf(ausnz_ds['longitude'], 
+                   ausnz_ds['latitude'], 
+                   ausnz_ds['relative_vorticity'][i, :, :], 
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1366,8 +1391,8 @@ for i in range(0, len(ds['step']), 1):
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ausnz_decimate], 
-                                      ds['latitude'][::ausnz_decimate])
+    plot_lon, plot_lat = np.meshgrid(ausnz_ds['longitude'][::ausnz_decimate], 
+                                      ausnz_ds['latitude'][::ausnz_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1375,8 +1400,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
+    u = ausnz_ds['u_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
+    v = ausnz_ds['v_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
