@@ -361,10 +361,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(na_ds['longitude'][::na_decimate], 
@@ -514,10 +517,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(conus_ds['longitude'][::conus_decimate], 
@@ -659,10 +665,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(eu_ds['longitude'][::eu_decimate], 
@@ -804,10 +813,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=1, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(sa_ds['longitude'][::sa_decimate], 
@@ -949,10 +961,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.875, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(af_ds['longitude'][::af_decimate], 
@@ -1093,10 +1108,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,             
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(me_ds['longitude'][::me_decimate], 
@@ -1238,10 +1256,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(as_ds['longitude'][::as_decimate], 
@@ -1391,10 +1412,13 @@ for i in range(0, len(ds['step']), 1):
                    extend='max')
     
     # Create our colorbar for our filled contours
-    fig.colorbar(cs, 
+    cbar = fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
                  format=formatter)
+    
+    offset_text = cbar.ax.yaxis.get_offset_text()
+    offset_text.set_x(2.5)
     
     # Creates a 2-D grid for the coordinates of our wind barb
     plot_lon, plot_lat = np.meshgrid(ausnz_ds['longitude'][::ausnz_decimate], 
