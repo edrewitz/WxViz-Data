@@ -42,7 +42,7 @@ repo_root = Path(os.environ.get("GITHUB_WORKSPACE") or Path(__file__).resolve().
 #### DOWNLOAD ECMWF IFS 10 MB GEOPOTENTIAL HEIGHT & TEMPERATURE ####
 ####################################################################
 
-### SOURCE: ECMWF Open-Data ###
+### SOURCE: Google Cloud ###
 
 # Ingest our data (Default Settings in WxData ECMWF IFS Client)
 # Western Bound = -180 (180°W)
@@ -55,7 +55,7 @@ ds = ecmwf_ifs(variables=['geopotential height',
                           'temperature'],
               levels=[10],
               clear_data=True,
-              source='ecmwf',
+              source='google',
               custom_directory=f"{repo_root}/ECMWF_IFS/GPH_T_10")
 
 ### SUBSET DATASET BY REGION ###
