@@ -164,14 +164,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -318,14 +318,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -472,14 +472,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.4, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -618,14 +618,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -764,14 +764,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=1, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -910,14 +910,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.875, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -1055,14 +1055,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.55, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -1201,14 +1201,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.6, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
@@ -1355,14 +1355,14 @@ for i in range(0, len(ds['step']), 1):
                    levels=np.arange(0.000005, (0.0005 + 0.000001), 0.000001), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
-                   cmap='seismic',
+                   cmap=cmap,
                    extend='max')
     
     # Create our colorbar for our filled contours
     fig.colorbar(cs, 
                  shrink=0.45, 
                  pad=0.01,
-                 ticks=np.arange(480, 605, 5),
+                 ticks=np.arange(0.000005, (0.0005 + 0.000001), 0.000001),
                  format='%.1e')
     
     # Creates a 2-D grid for the coordinates of our wind barb
