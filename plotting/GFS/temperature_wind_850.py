@@ -104,7 +104,9 @@ ds = gfs_0p25(variables=['temperature',
                 levels=[850],
                 source='aws',
                 clear_data=True,
-                custom_directory=f"{repo_root}/GFS/T_Wind_850")
+                custom_directory=f"{repo_root}/GFS/T_WIND_850")
+
+
 
 # CONVERT FROM M/S TO KTS
 ds['u_wind_component'] = ds['u_wind_component'] * 1.94384
@@ -112,6 +114,80 @@ ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
 
 
 runtime = pd.to_datetime(ds['valid_time'].values)
+
+### SUBSET DATASET BY REGION ###
+na_ds = ds.sel(longitude=slice(-180, -40, 1),
+               latitude=slice(85, 20, 1))
+
+conus_ds = ds.sel(longitude=slice(-130, -65, 1),
+                  latitude=slice(50, 20, 1))
+
+eu_ds = ds.sel(longitude=slice(-20, 50, 1),
+               latitude=slice(75, 30, 1))
+
+sa_ds = ds.sel(longitude=slice(-88, -30, 1),
+               latitude=slice(15, -67, 1))
+
+af_ds = ds.sel(longitude=slice(-20, 57, 1),
+               latitude=slice(40, -37, 1))
+
+me_ds = ds.sel(longitude=slice(25, 80, 1),
+               latitude=slice(45, 10, 1))
+
+as_ds = ds.sel(longitude=slice(53, 180, 1),
+               latitude=slice(85, -10, 1))
+
+ausnz_ds = ds.sel(longitude=slice(110, 180, 1),
+               latitude=slice(-10, -50, 1))
+
+use_ds = ds.sel(longitude=slice(-107, -65, 1),
+                latitude=slice(50, 23 , 1))
+
+usw_ds = ds.sel(longitude=slice(-125, -95, 1),
+                latitude=slice(50, 23 , 1))
+
+usne_ds = ds.sel(longitude=slice(-81, -65, 1),
+                latitude=slice(48, 37 , 1))
+
+usse_ds = ds.sel(longitude=slice(-95, -74, 1),
+                latitude=slice(37, 23 , 1))
+
+ussw_ds = ds.sel(longitude=slice(-125, -100, 1),
+                latitude=slice(43, 28 , 1))
+
+usnw_ds = ds.sel(longitude=slice(-125, -100, 1),
+                latitude=slice(50, 39 , 1))
+
+usc_ds = ds.sel(longitude=slice(-115, -84, 1),
+                latitude=slice(50, 25 , 1))
+
+usma_ds = ds.sel(longitude=slice(-84, -73, 1),
+                latitude=slice(41, 36 , 1))
+
+usmw_ds = ds.sel(longitude=slice(-98, -79, 1),
+                latitude=slice(50, 35 , 1))
+
+usnp_ds = ds.sel(longitude=slice(-110, -94, 1),
+                latitude=slice(50, 39 , 1))
+
+ussp_ds = ds.sel(longitude=slice(-110, -94, 1),
+                latitude=slice(41, 25 , 1))
+
+usnr_ds = ds.sel(longitude=slice(-118, -103, 1),
+                latitude=slice(50, 40 , 1))
+
+ussr_ds = ds.sel(longitude=slice(-118, -103, 1),
+                latitude=slice(43, 31 , 1))
+
+ussi_ds = ds.sel(longitude=slice(-124, -114, 1),
+                latitude=slice(40, 32 , 1))
+
+usak_ds = ds.sel(longitude=slice(-180, -125, 1),
+                latitude=slice(75, 50 , 1))
+
+ushi_ds = ds.sel(longitude=slice(-161, -154, 1),
+                latitude=slice(23, 18 , 1))
+
 
 ### IMAGE PATHS ###
 
@@ -211,7 +287,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Contours
     c = ax.contour(ds['longitude'], 
                    ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+                   mpcalc.smooth_gaussian(ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -223,7 +299,7 @@ for i in range(0, len(ds['step']), 1):
     # 850 mb Temperature Filled Contours
     cs = ax.contourf(ds['longitude'], 
                    ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+                   ds['air_temperature'][i, :, :], 
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -292,11 +368,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_global}/{filename}", bbox_inches='tight')
@@ -362,9 +438,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(na_ds['longitude'], 
+                   na_ds['latitude'], 
+                   mpcalc.smooth_gaussian(na_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -374,9 +450,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(na_ds['longitude'], 
+                   na_ds['latitude'], 
+                   na_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -390,8 +466,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::na_decimate], 
-                                      ds['latitude'][::na_decimate])
+    plot_lon, plot_lat = np.meshgrid(na_ds['longitude'][::na_decimate], 
+                                      na_ds['latitude'][::na_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -399,8 +475,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
+    u = na_ds['u_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
+    v = na_ds['v_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -445,11 +521,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_na}/{filename}", bbox_inches='tight')
@@ -515,9 +591,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(conus_ds['longitude'], 
+                   conus_ds['latitude'], 
+                   mpcalc.smooth_gaussian(conus_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -527,9 +603,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(conus_ds['longitude'], 
+                   conus_ds['latitude'], 
+                   conus_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -543,8 +619,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::conus_decimate], 
-                                      ds['latitude'][::conus_decimate])
+    plot_lon, plot_lat = np.meshgrid(conus_ds['longitude'][::conus_decimate], 
+                                      conus_ds['latitude'][::conus_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -552,8 +628,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
+    u = conus_ds['u_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
+    v = conus_ds['v_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -598,11 +674,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_conus}/{filename}", bbox_inches='tight')
@@ -660,9 +736,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(eu_ds['longitude'], 
+                   eu_ds['latitude'], 
+                   mpcalc.smooth_gaussian(eu_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -672,9 +748,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(eu_ds['longitude'], 
+                   eu_ds['latitude'], 
+                   eu_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -688,8 +764,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::eu_decimate], 
-                                      ds['latitude'][::eu_decimate])
+    plot_lon, plot_lat = np.meshgrid(eu_ds['longitude'][::eu_decimate], 
+                                      eu_ds['latitude'][::eu_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -697,8 +773,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
+    u = eu_ds['u_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
+    v = eu_ds['v_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -743,11 +819,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_eu}/{filename}", bbox_inches='tight')
@@ -805,9 +881,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(sa_ds['longitude'], 
+                   sa_ds['latitude'], 
+                   mpcalc.smooth_gaussian(sa_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -817,9 +893,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(sa_ds['longitude'], 
+                   sa_ds['latitude'], 
+                   sa_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -833,8 +909,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::sa_decimate], 
-                                      ds['latitude'][::sa_decimate])
+    plot_lon, plot_lat = np.meshgrid(sa_ds['longitude'][::sa_decimate], 
+                                      sa_ds['latitude'][::sa_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -842,8 +918,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
+    u = sa_ds['u_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
+    v = sa_ds['v_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -888,11 +964,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_sa}/{filename}", bbox_inches='tight')
@@ -950,9 +1026,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(af_ds['longitude'], 
+                   af_ds['latitude'], 
+                   mpcalc.smooth_gaussian(af_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -962,9 +1038,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(af_ds['longitude'], 
+                   af_ds['latitude'], 
+                   af_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -978,8 +1054,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::af_decimate], 
-                                      ds['latitude'][::af_decimate])
+    plot_lon, plot_lat = np.meshgrid(af_ds['longitude'][::af_decimate], 
+                                      af_ds['latitude'][::af_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -987,8 +1063,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
+    u = af_ds['u_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
+    v = af_ds['v_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1033,11 +1109,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_af}/{filename}", bbox_inches='tight')
@@ -1095,9 +1171,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(me_ds['longitude'], 
+                   me_ds['latitude'], 
+                   mpcalc.smooth_gaussian(me_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1107,9 +1183,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(me_ds['longitude'], 
+                   me_ds['latitude'], 
+                   me_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1123,8 +1199,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::me_decimate], 
-                                      ds['latitude'][::me_decimate])
+    plot_lon, plot_lat = np.meshgrid(me_ds['longitude'][::me_decimate], 
+                                      me_ds['latitude'][::me_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1132,8 +1208,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
+    u = me_ds['u_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
+    v = me_ds['v_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1178,11 +1254,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_me}/{filename}", bbox_inches='tight')
@@ -1240,9 +1316,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(as_ds['longitude'], 
+                   as_ds['latitude'], 
+                   mpcalc.smooth_gaussian(as_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1252,9 +1328,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(as_ds['longitude'], 
+                   as_ds['latitude'], 
+                   as_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1268,8 +1344,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::as_decimate], 
-                                      ds['latitude'][::as_decimate])
+    plot_lon, plot_lat = np.meshgrid(as_ds['longitude'][::as_decimate], 
+                                      as_ds['latitude'][::as_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1277,8 +1353,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
+    u = as_ds['u_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
+    v = as_ds['v_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1323,11 +1399,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_as}/{filename}", bbox_inches='tight')
@@ -1385,9 +1461,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(ausnz_ds['longitude'], 
+                   ausnz_ds['latitude'], 
+                   mpcalc.smooth_gaussian(ausnz_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1397,9 +1473,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(ausnz_ds['longitude'], 
+                   ausnz_ds['latitude'], 
+                   ausnz_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1413,8 +1489,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ausnz_decimate], 
-                                      ds['latitude'][::ausnz_decimate])
+    plot_lon, plot_lat = np.meshgrid(ausnz_ds['longitude'][::ausnz_decimate], 
+                                      ausnz_ds['latitude'][::ausnz_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1422,8 +1498,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
+    u = ausnz_ds['u_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
+    v = ausnz_ds['v_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1468,11 +1544,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_ausnz}/{filename}", bbox_inches='tight')
@@ -1560,9 +1636,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(use_ds['longitude'], 
+                   use_ds['latitude'], 
+                   mpcalc.smooth_gaussian(use_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1572,9 +1648,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(use_ds['longitude'], 
+                   use_ds['latitude'], 
+                   use_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1588,8 +1664,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::use_decimate], 
-                                      ds['latitude'][::use_decimate])
+    plot_lon, plot_lat = np.meshgrid(use_ds['longitude'][::use_decimate], 
+                                      use_ds['latitude'][::use_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1597,8 +1673,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
+    u = use_ds['u_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
+    v = use_ds['v_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1643,11 +1719,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_use}/{filename}", bbox_inches='tight')
@@ -1721,9 +1797,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usw_ds['longitude'], 
+                   usw_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usw_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1733,9 +1809,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usw_ds['longitude'], 
+                   usw_ds['latitude'], 
+                   usw_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1749,8 +1825,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usw_decimate], 
-                                      ds['latitude'][::usw_decimate])
+    plot_lon, plot_lat = np.meshgrid(usw_ds['longitude'][::usw_decimate], 
+                                      usw_ds['latitude'][::usw_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1758,8 +1834,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
+    u = usw_ds['u_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
+    v = usw_ds['v_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1804,11 +1880,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usw}/{filename}", bbox_inches='tight')
@@ -1882,9 +1958,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usne_ds['longitude'], 
+                   usne_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usne_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -1894,9 +1970,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usne_ds['longitude'], 
+                   usne_ds['latitude'], 
+                   usne_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -1910,8 +1986,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usne_decimate], 
-                                      ds['latitude'][::usne_decimate])
+    plot_lon, plot_lat = np.meshgrid(usne_ds['longitude'][::usne_decimate], 
+                                      usne_ds['latitude'][::usne_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -1919,8 +1995,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
+    u = usne_ds['u_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
+    v = usne_ds['v_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -1965,11 +2041,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usne}/{filename}", bbox_inches='tight')
@@ -2043,9 +2119,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usse_ds['longitude'], 
+                   usse_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usse_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2055,9 +2131,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usse_ds['longitude'], 
+                   usse_ds['latitude'], 
+                   usse_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -2071,8 +2147,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usse_decimate], 
-                                      ds['latitude'][::usse_decimate])
+    plot_lon, plot_lat = np.meshgrid(usse_ds['longitude'][::usse_decimate], 
+                                      usse_ds['latitude'][::usse_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -2080,8 +2156,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
+    u = usse_ds['u_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
+    v = usse_ds['v_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -2126,11 +2202,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usse}/{filename}", bbox_inches='tight')
@@ -2204,9 +2280,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(ussw_ds['longitude'], 
+                   ussw_ds['latitude'], 
+                   mpcalc.smooth_gaussian(ussw_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2216,9 +2292,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(ussw_ds['longitude'], 
+                   ussw_ds['latitude'], 
+                   ussw_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -2232,8 +2308,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussw_decimate], 
-                                      ds['latitude'][::ussw_decimate])
+    plot_lon, plot_lat = np.meshgrid(ussw_ds['longitude'][::ussw_decimate], 
+                                      ussw_ds['latitude'][::ussw_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -2241,8 +2317,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
+    u = ussw_ds['u_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
+    v = ussw_ds['v_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -2286,11 +2362,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_ussw}/{filename}", bbox_inches='tight')
@@ -2364,9 +2440,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usnw_ds['longitude'], 
+                   usnw_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usnw_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2376,9 +2452,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usnw_ds['longitude'], 
+                   usnw_ds['latitude'], 
+                   usnw_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -2392,8 +2468,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnw_decimate], 
-                                      ds['latitude'][::usnw_decimate])
+    plot_lon, plot_lat = np.meshgrid(usnw_ds['longitude'][::usnw_decimate], 
+                                      usnw_ds['latitude'][::usnw_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -2401,8 +2477,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
+    u = usnw_ds['u_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
+    v = usnw_ds['v_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -2447,11 +2523,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usnw}/{filename}", bbox_inches='tight')
@@ -2525,9 +2601,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usc_ds['longitude'], 
+                   usc_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usc_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2537,9 +2613,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usc_ds['longitude'], 
+                   usc_ds['latitude'], 
+                   usc_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -2553,8 +2629,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usc_decimate], 
-                                      ds['latitude'][::usc_decimate])
+    plot_lon, plot_lat = np.meshgrid(usc_ds['longitude'][::usc_decimate], 
+                                      usc_ds['latitude'][::usc_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -2562,8 +2638,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
+    u = usc_ds['u_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
+    v = usc_ds['v_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -2608,11 +2684,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usc}/{filename}", bbox_inches='tight')
@@ -2686,9 +2762,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usma_ds['longitude'], 
+                   usma_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usma_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2698,9 +2774,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usma_ds['longitude'], 
+                   usma_ds['latitude'], 
+                   usma_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -2714,8 +2790,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usma_decimate], 
-                                      ds['latitude'][::usma_decimate])
+    plot_lon, plot_lat = np.meshgrid(usma_ds['longitude'][::usma_decimate], 
+                                      usma_ds['latitude'][::usma_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -2723,8 +2799,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
+    u = usma_ds['u_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
+    v = usma_ds['v_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -2769,11 +2845,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usma}/{filename}", bbox_inches='tight')
@@ -2847,9 +2923,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usmw_ds['longitude'], 
+                   usmw_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usmw_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -2859,9 +2935,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usmw_ds['longitude'], 
+                   usmw_ds['latitude'], 
+                   usmw_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -2875,8 +2951,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usmw_decimate], 
-                                      ds['latitude'][::usmw_decimate])
+    plot_lon, plot_lat = np.meshgrid(usmw_ds['longitude'][::usmw_decimate], 
+                                      usmw_ds['latitude'][::usmw_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -2884,8 +2960,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
+    u = usmw_ds['u_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
+    v = usmw_ds['v_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -2930,11 +3006,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usmw}/{filename}", bbox_inches='tight')
@@ -3008,9 +3084,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usnp_ds['longitude'], 
+                   usnp_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usnp_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3020,9 +3096,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usnp_ds['longitude'], 
+                   usnp_ds['latitude'], 
+                   usnp_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -3036,8 +3112,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnp_decimate], 
-                                      ds['latitude'][::usnp_decimate])
+    plot_lon, plot_lat = np.meshgrid(usnp_ds['longitude'][::usnp_decimate], 
+                                      usnp_ds['latitude'][::usnp_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -3045,8 +3121,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
+    u = usnp_ds['u_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
+    v = usnp_ds['v_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -3091,11 +3167,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usnp}/{filename}", bbox_inches='tight')
@@ -3169,9 +3245,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(ussp_ds['longitude'], 
+                   ussp_ds['latitude'], 
+                   mpcalc.smooth_gaussian(ussp_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3181,9 +3257,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(ussp_ds['longitude'], 
+                   ussp_ds['latitude'], 
+                   ussp_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -3197,8 +3273,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussp_decimate], 
-                                      ds['latitude'][::ussp_decimate])
+    plot_lon, plot_lat = np.meshgrid(ussp_ds['longitude'][::ussp_decimate], 
+                                      ussp_ds['latitude'][::ussp_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -3206,8 +3282,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
+    u = ussp_ds['u_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
+    v = ussp_ds['v_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -3252,11 +3328,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_ussp}/{filename}", bbox_inches='tight')
@@ -3330,9 +3406,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usnr_ds['longitude'], 
+                   usnr_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usnr_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3342,9 +3418,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usnr_ds['longitude'], 
+                   usnr_ds['latitude'], 
+                   usnr_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -3358,8 +3434,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usnr_decimate], 
-                                      ds['latitude'][::usnr_decimate])
+    plot_lon, plot_lat = np.meshgrid(usnr_ds['longitude'][::usnr_decimate], 
+                                      usnr_ds['latitude'][::usnr_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -3367,8 +3443,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
+    u = usnr_ds['u_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
+    v = usnr_ds['v_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -3413,11 +3489,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usnr}/{filename}", bbox_inches='tight')
@@ -3491,9 +3567,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(ussr_ds['longitude'], 
+                   ussr_ds['latitude'], 
+                   mpcalc.smooth_gaussian(ussr_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3503,9 +3579,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(ussr_ds['longitude'], 
+                   ussr_ds['latitude'], 
+                   ussr_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -3519,8 +3595,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussr_decimate], 
-                                      ds['latitude'][::ussr_decimate])
+    plot_lon, plot_lat = np.meshgrid(ussr_ds['longitude'][::ussr_decimate], 
+                                      ussr_ds['latitude'][::ussr_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -3528,8 +3604,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
+    u = ussr_ds['u_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
+    v = ussr_ds['v_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -3574,11 +3650,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_ussr}/{filename}", bbox_inches='tight')
@@ -3652,9 +3728,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(ussi_ds['longitude'], 
+                   ussi_ds['latitude'], 
+                   mpcalc.smooth_gaussian(ussi_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3664,9 +3740,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(ussi_ds['longitude'], 
+                   ussi_ds['latitude'], 
+                   ussi_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -3680,8 +3756,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ussi_decimate], 
-                                      ds['latitude'][::ussi_decimate])
+    plot_lon, plot_lat = np.meshgrid(ussi_ds['longitude'][::ussi_decimate], 
+                                      ussi_ds['latitude'][::ussi_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -3689,8 +3765,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
+    u = ussi_ds['u_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
+    v = ussi_ds['v_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -3735,11 +3811,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_ussi}/{filename}", bbox_inches='tight')
@@ -3813,9 +3889,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(usak_ds['longitude'], 
+                   usak_ds['latitude'], 
+                   mpcalc.smooth_gaussian(usak_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3825,9 +3901,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(usak_ds['longitude'], 
+                   usak_ds['latitude'], 
+                   usak_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -3841,8 +3917,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::usak_decimate], 
-                                      ds['latitude'][::usak_decimate])
+    plot_lon, plot_lat = np.meshgrid(usak_ds['longitude'][::usak_decimate], 
+                                      usak_ds['latitude'][::usak_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -3850,8 +3926,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
+    u = usak_ds['u_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
+    v = usak_ds['v_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -3896,11 +3972,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_usak}/{filename}", bbox_inches='tight')
@@ -3974,9 +4050,9 @@ for i in range(0, len(ds['step']), 1):
                    zorder=1)
     
     # 850 mb Temperature Contours
-    c = ax.contour(ds['longitude'], 
-                   ds['latitude'], 
-                   mpcalc.smooth_gaussian(ds['temperature'][i, :, :], 8),
+    c = ax.contour(ushi_ds['longitude'], 
+                   ushi_ds['latitude'], 
+                   mpcalc.smooth_gaussian(ushi_ds['air_temperature'][i, :, :], 8),
                    levels=np.arange(-30, 40, 10), 
                    transform=ccrs.PlateCarree(), 
                    colors='black', 
@@ -3986,9 +4062,9 @@ for i in range(0, len(ds['step']), 1):
     ax.clabel(c, fontsize=6, inline=True)
     
     # 850 mb Temperature Filled Contours
-    cs = ax.contourf(ds['longitude'], 
-                   ds['latitude'], 
-                   ds['temperature'][i, :, :], 
+    cs = ax.contourf(ushi_ds['longitude'], 
+                   ushi_ds['latitude'], 
+                   ushi_ds['air_temperature'][i, :, :], 
                    levels=np.arange(-20, 21, 1), 
                    transform=ccrs.PlateCarree(),
                    alpha=0.5,
@@ -4002,8 +4078,8 @@ for i in range(0, len(ds['step']), 1):
                  ticks=np.arange(-20, 30, 10))
     
     # Creates a 2-D grid for the coordinates of our wind barb
-    plot_lon, plot_lat = np.meshgrid(ds['longitude'][::ushi_decimate], 
-                                      ds['latitude'][::ushi_decimate])
+    plot_lon, plot_lat = np.meshgrid(ushi_ds['longitude'][::ushi_decimate], 
+                                      ushi_ds['latitude'][::ushi_decimate])
 
     # Defines how our wind barbs will be plotted
     barbs = mpplots.StationPlot(ax, plot_lon.flatten(), plot_lat.flatten(),
@@ -4011,8 +4087,8 @@ for i in range(0, len(ds['step']), 1):
                                     clip_on=True)
 
     # Finds the values of u and v at the points our wind barbs will be plotted
-    u = ds['u_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
-    v = ds['v_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
+    u = ushi_ds['u_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
+    v = ushi_ds['v_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
@@ -4057,11 +4133,11 @@ for i in range(0, len(ds['step']), 1):
     
     # Filename
     if int(times[i]) < 10:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f00{int(times[i])}.png"
     elif int(times[i]) >= 10 and int(times[i]) < 100:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f0{int(times[i])}.png"
     else:
-        filename = f"gfs_temp_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
+        filename = f"gfs_temp_wind_850_{valid_time.strftime('%m%d%Y%H')}_f{int(times[i])}.png"
     
     # Saves our frame to our graphics directory
     fig.savefig(f"{target_folder_ushi}/{filename}", bbox_inches='tight')
