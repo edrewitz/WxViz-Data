@@ -93,7 +93,7 @@ ds['v_wind_component'] = ds['v_wind_component'] * 1.94384
 
 ### SUBSET DATASET BY REGION ###
 na_ds = ds.sel(longitude=slice(-180, -40, 1),
-               latitude=slice(50, 20, 1))
+               latitude=slice(85, 20, 1))
 
 conus_ds = ds.sel(longitude=slice(-130, -65, 1),
                   latitude=slice(50, 20, 1))
