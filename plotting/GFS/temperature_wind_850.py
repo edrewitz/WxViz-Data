@@ -37,15 +37,15 @@ from pathlib import Path
 from wxdata import gfs_0p25
 
 #### DECIMATION FOR WIND BARB SPACING ####
-global_decimate = 100
-na_decimate = 50
+global_decimate = 50
+na_decimate = 25
 conus_decimate = 15
 eu_decimate = 15
-sa_decimate = 30
-af_decimate = 30
-me_decimate = 20
-as_decimate = 50
-ausnz_decimate = 20
+sa_decimate = 15
+af_decimate = 15
+me_decimate = 15
+as_decimate = 25
+ausnz_decimate = 15
 use_decimate = 5
 usw_decimate = 5
 usne_decimate = 3
