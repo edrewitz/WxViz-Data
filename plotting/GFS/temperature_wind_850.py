@@ -37,15 +37,15 @@ from pathlib import Path
 from wxdata import gfs_0p25
 
 #### DECIMATION FOR WIND BARB SPACING ####
-global_decimate = 50
-na_decimate = 25
-conus_decimate = 15
-eu_decimate = 15
-sa_decimate = 15
-af_decimate = 15
-me_decimate = 15
-as_decimate = 25
-ausnz_decimate = 15
+global_decimate = 75
+na_decimate = 30
+conus_decimate = 10
+eu_decimate = 10
+sa_decimate = 30
+af_decimate = 30
+me_decimate = 10
+as_decimate = 50
+ausnz_decimate = 20
 use_decimate = 5
 usw_decimate = 5
 usne_decimate = 3
@@ -60,8 +60,8 @@ ussp_decimate = 3
 usnr_decimate = 3
 ussr_decimate = 3
 ussi_decimate = 3
-usak_decimate = 10
-ushi_decimate = 2
+usak_decimate = 8
+ushi_decimate = 1
 
 mpl.rcParams['font.weight'] = 'bold'
 plt.rcParams['figure.dpi'] = 200
@@ -84,6 +84,7 @@ colors = ['indigo',
           'violet']
 
 cmap = LinearSegmentedColormap.from_list("temperature", colors)
+
 
 ##################################################
 #### DOWNLOAD GFS 850 MB TEMPERATURE & WIND ######
@@ -324,12 +325,18 @@ for i in range(0, len(ds['step']), 1):
     # Finds the values of u and v at the points our wind barbs will be plotted
     u = ds['u_wind_component'][i, ::global_decimate, ::global_decimate].to_numpy().flatten()
     v = ds['v_wind_component'][i, ::global_decimate, ::global_decimate].to_numpy().flatten()
+    
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
 
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -478,11 +485,17 @@ for i in range(0, len(ds['step']), 1):
     u = na_ds['u_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
     v = na_ds['v_wind_component'][i, ::na_decimate, ::na_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -631,11 +644,17 @@ for i in range(0, len(ds['step']), 1):
     u = conus_ds['u_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
     v = conus_ds['v_wind_component'][i, ::conus_decimate, ::conus_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -776,11 +795,17 @@ for i in range(0, len(ds['step']), 1):
     u = eu_ds['u_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
     v = eu_ds['v_wind_component'][i, ::eu_decimate, ::eu_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -921,11 +946,17 @@ for i in range(0, len(ds['step']), 1):
     u = sa_ds['u_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
     v = sa_ds['v_wind_component'][i, ::sa_decimate, ::sa_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1066,11 +1097,17 @@ for i in range(0, len(ds['step']), 1):
     u = af_ds['u_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
     v = af_ds['v_wind_component'][i, ::af_decimate, ::af_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1211,11 +1248,17 @@ for i in range(0, len(ds['step']), 1):
     u = me_ds['u_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
     v = me_ds['v_wind_component'][i, ::me_decimate, ::me_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1356,11 +1399,17 @@ for i in range(0, len(ds['step']), 1):
     u = as_ds['u_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
     v = as_ds['v_wind_component'][i, ::as_decimate, ::as_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1501,11 +1550,17 @@ for i in range(0, len(ds['step']), 1):
     u = ausnz_ds['u_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
     v = ausnz_ds['v_wind_component'][i, ::ausnz_decimate, ::ausnz_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1676,11 +1731,17 @@ for i in range(0, len(ds['step']), 1):
     u = use_ds['u_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
     v = use_ds['v_wind_component'][i, ::use_decimate, ::use_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1837,11 +1898,17 @@ for i in range(0, len(ds['step']), 1):
     u = usw_ds['u_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
     v = usw_ds['v_wind_component'][i, ::usw_decimate, ::usw_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -1998,11 +2065,17 @@ for i in range(0, len(ds['step']), 1):
     u = usne_ds['u_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
     v = usne_ds['v_wind_component'][i, ::usne_decimate, ::usne_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -2159,11 +2232,17 @@ for i in range(0, len(ds['step']), 1):
     u = usse_ds['u_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
     v = usse_ds['v_wind_component'][i, ::usse_decimate, ::usse_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -2320,11 +2399,17 @@ for i in range(0, len(ds['step']), 1):
     u = ussw_ds['u_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
     v = ussw_ds['v_wind_component'][i, ::ussw_decimate, ::ussw_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
 
     # Plot title
     plt.title(f"GFS 0.25x0.25 DEGREE 850 MB TEMPERATURE [°C] & WIND [KT]", 
@@ -2480,11 +2565,17 @@ for i in range(0, len(ds['step']), 1):
     u = usnw_ds['u_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
     v = usnw_ds['v_wind_component'][i, ::usnw_decimate, ::usnw_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -2641,11 +2732,17 @@ for i in range(0, len(ds['step']), 1):
     u = usc_ds['u_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
     v = usc_ds['v_wind_component'][i, ::usc_decimate, ::usc_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -2802,11 +2899,17 @@ for i in range(0, len(ds['step']), 1):
     u = usma_ds['u_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
     v = usma_ds['v_wind_component'][i, ::usma_decimate, ::usma_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -2963,11 +3066,17 @@ for i in range(0, len(ds['step']), 1):
     u = usmw_ds['u_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
     v = usmw_ds['v_wind_component'][i, ::usmw_decimate, ::usmw_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -3124,11 +3233,17 @@ for i in range(0, len(ds['step']), 1):
     u = usnp_ds['u_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
     v = usnp_ds['v_wind_component'][i, ::usnp_decimate, ::usnp_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -3285,11 +3400,17 @@ for i in range(0, len(ds['step']), 1):
     u = ussp_ds['u_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
     v = ussp_ds['v_wind_component'][i, ::ussp_decimate, ::ussp_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -3446,11 +3567,17 @@ for i in range(0, len(ds['step']), 1):
     u = usnr_ds['u_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
     v = usnr_ds['v_wind_component'][i, ::usnr_decimate, ::usnr_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -3607,11 +3734,17 @@ for i in range(0, len(ds['step']), 1):
     u = ussr_ds['u_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
     v = ussr_ds['v_wind_component'][i, ::ussr_decimate, ::ussr_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -3768,11 +3901,17 @@ for i in range(0, len(ds['step']), 1):
     u = ussi_ds['u_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
     v = ussi_ds['v_wind_component'][i, ::ussi_decimate, ::ussi_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -3929,11 +4068,17 @@ for i in range(0, len(ds['step']), 1):
     u = usak_ds['u_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
     v = usak_ds['v_wind_component'][i, ::usak_decimate, ::usak_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
@@ -4090,11 +4235,17 @@ for i in range(0, len(ds['step']), 1):
     u = ushi_ds['u_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
     v = ushi_ds['v_wind_component'][i, ::ushi_decimate, ::ushi_decimate].to_numpy().flatten()
 
+    # ASPECT RATIO FOR WIND BARBS
+    bbox = ax.get_window_extent().transformed(fig.dpi_scale_trans.inverted())
+    aspect = bbox.width / bbox.height
+    barb_lw = 0.8 / (aspect ** 0.5)
+
     # Plots our wind barbs
     barbs.plot_barb(u, 
                   v,
                   color='black',
-                  length=4.5)
+                  length=4.5,
+                  linewidth=barb_lw)
     
 
     # Plot title
